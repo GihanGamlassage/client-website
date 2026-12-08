@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f6f1" />
+  <meta name="description" content="Golden Lens Photography — thoughtful photography for graduations, birthdays, engagements, weddings and meaningful events." />
+  <title>Golden Lens Photography | Moments Made Golden</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo-mark.jpg" />
+  <link rel="apple-touch-icon" href="assets/logo-mark.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Golden Lens Photography home">
+        <span class="brand-mark" data-brand-mark>G</span>
+        <span class="brand-name">
+          <strong data-brand-name>Golden Lens</strong>
+          <span data-brand-sub>Photography</span>
+        </span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#gallery">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#booking" class="nav-book">Book a Shoot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-brand-banner" id="heroBrandBannerWrap">
+            <img id="heroBrandBanner" src="assets/logo-banner.jpg" alt="Golden Lens Photography" />
+          </div>
+          <div class="eyebrow" id="heroEyebrow">Golden Lens Photography</div>
+          <h1 id="heroHeading">Moments<br />made <em>golden.</em></h1>
+          <p id="heroDesc">Beautiful photographs, genuine emotions and memories worth keeping. Explore our work and let’s create something special together.</p>
+          <div class="hero-actions">
+            <a class="btn" id="heroPrimaryBtn" href="#gallery">Explore Portfolio <span>↗</span></a>
+            <a class="btn outline" id="heroSecondaryBtn" href="#booking">Book Your Shoot</a>
+          </div>
+          <div class="hero-note" id="heroNote">PORTRAITS · CELEBRATIONS · YOUR STORY</div>
+        </div>
+
+        <div class="hero-art" id="heroArt" aria-label="Featured photography image area">
+          <div class="hero-art-inner"><div class="camera-outline"></div></div>
+          <div class="hero-stamp">
+            <strong id="heroStampTitle">Every frame tells a story.</strong>
+            <span id="heroStampSub">Golden Lens Photography</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Gallery -->
+    <section class="gallery-section" id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">A collection of moments</div>
+            <h2 class="serif">Selected Portfolio</h2>
+          </div>
+          <p>A selection of stories captured through the lens. Choose a category to explore the collection.</p>
+        </div>
+
+        <div class="filters" id="galleryFilters" role="group" aria-label="Filter portfolio by category"></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <div class="gallery-more-wrap" id="galleryMoreWrap"></div>
+
+        <p class="upload-note">
+          Click any photograph to view full screen, or choose a category above to explore the complete collection. You can add or update captions anytime in <code>website/site-config.js</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Photography Services -->
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">What we capture</div>
+            <h2 class="serif">Photography Services</h2>
+          </div>
+          <p>From once-in-a-lifetime milestones to the little moments that matter, tell us what you have in mind.</p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-art" id="aboutArt" aria-label="Golden Lens brand image area">
+          <span id="aboutMonogram">GL.</span>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow" id="aboutEyebrow">Behind the camera</div>
+          <h2 id="aboutHeading">More than a photograph. A memory that stays.</h2>
+          <div id="aboutParagraphs">
+            <p>Golden Lens Photography is here to capture real moments with care and creativity. Whether it’s a graduation, a birthday, an engagement or a celebration of your own, every story deserves to be remembered beautifully.</p>
+            <p>Browse the portfolio, tell us what you’re planning and get in touch to discuss your shoot.</p>
+          </div>
+          <div class="about-sign" id="aboutSign">Golden Lens Photography</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Form -> WhatsApp -->
+    <section class="booking-section" id="booking">
+      <div class="wrap booking-grid">
+        <div class="booking-copy">
+          <div class="eyebrow" id="bookingEyebrow">Let’s make it memorable</div>
+          <h2 id="bookingHeading">Have a moment worth capturing?</h2>
+          <p id="bookingDesc">Send us a booking request with a few details. Your message will open in WhatsApp, ready for you to review and send to Golden Lens Photography.</p>
+          <div class="contact-line">
+            WhatsApp bookings
+            <strong><a id="whatsappDisplay" href="https://wa.me/94721963804" target="_blank" rel="noopener">+94 72 196 3804</a></strong>
+          </div>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <div class="field">
+            <label for="customerName">Your name *</label>
+            <input id="customerName" name="customerName" placeholder="Your full name" required />
+          </div>
+          <div class="field">
+            <label for="customerPhone">Your contact number *</label>
+            <input id="customerPhone" name="customerPhone" type="tel" placeholder="07X XXX XXXX" required />
+          </div>
+          <div class="field">
+            <label for="category">Photography category *</label>
+            <select id="category" name="category" required></select>
+          </div>
+          <div class="field">
+            <label for="eventDate">Preferred date</label>
+            <input id="eventDate" name="eventDate" type="date" />
+          </div>
+          <div class="field full">
+            <label for="eventLocation">Event location</label>
+            <input id="eventLocation" name="eventLocation" placeholder="Town, venue or preferred location" />
+          </div>
+          <div class="custom-hint" id="customHint">
+            Custom Idea selected — share your theme, setting, people count, or any creative vision you want covered below!
+          </div>
+          <div class="field full">
+            <label for="requirements" id="requirementsLabel">Tell us about your idea (optional)</label>
+            <textarea id="requirements" name="requirements" placeholder="What would you like us to photograph? Include any details or special requests..."></textarea>
+          </div>
+          <p class="form-help">* Required fields. Selecting “Send booking request” opens WhatsApp with your details. You will need to press Send in WhatsApp to submit the request.</p>
+          <div class="form-actions">
+            <button class="btn" type="submit">Send Booking Request <span>↗</span></button>
+            <button class="btn outline" type="button" id="copyBookingBtn">Copy Message</button>
+          </div>
+          <div class="form-status" id="formStatus" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand footer-brand" href="#home">
+          <span class="brand-mark" data-brand-mark>G</span>
+          <span class="brand-name">
+            <strong data-brand-name>Golden Lens</strong>
+            <span data-brand-sub>Photography</span>
+          </span>
+        </a>
+        <div class="footer-tag" id="footerTagline">Capturing Moments. Creating Memories.</div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> <span data-brand-name>Golden Lens</span> <span data-brand-sub>Photography</span>. All rights reserved.</span>
+        <div class="socials" id="footerSocials">
+          <a id="footerWhatsapp" href="https://wa.me/94721963804" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="#gallery">Portfolio</a>
+          <a href="#booking">Bookings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
