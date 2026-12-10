@@ -149,6 +149,8 @@
         img.className = "about-photo";
         img.src = about.image;
         img.alt = cfg.brandName || "About Golden Lens";
+        img.loading = "lazy";
+        img.decoding = "async";
         img.onerror = () => img.remove();
         aboutArt.prepend(img);
       } else if (cfg.logoMarkImage && aboutMonogram) {
@@ -156,7 +158,7 @@
         aboutMonogram.innerHTML = `
           <img class="about-logo-mark" src="${escapeHtml(
             cfg.logoMarkImage
-          )}" alt="${escapeHtml(cfg.brandName || "Golden Lens")} monogram" />
+          )}" alt="${escapeHtml(cfg.brandName || "Golden Lens")} monogram" loading="lazy" decoding="async" />
           <strong class="about-logo-title">${escapeHtml(cfg.brandName || "Golden Lens")}</strong>
           <small class="about-logo-sub">${escapeHtml(cfg.brandSubtitle || "Photography")}</small>
         `;
@@ -256,7 +258,7 @@
           item.image
             ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(
                 item.title
-              )}" loading="lazy" />`
+              )}" loading="lazy" decoding="async" />`
             : ""
         }
         <div class="card-caption">
