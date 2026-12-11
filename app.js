@@ -113,17 +113,125 @@
     if (heroStampTitle) heroStampTitle.textContent = hero.stampTitle || "Every frame tells a story.";
     if (heroStampSub) heroStampSub.textContent = hero.stampSubtitle || "Golden Lens Photography";
 
-    if (heroArt && hero.image) {
-      const existingInner = heroArt.querySelector(".hero-art-inner");
-      const img = document.createElement("img");
-      img.className = "hero-photo";
-      img.src = hero.image;
-      img.alt = `${cfg.brandName || "Golden Lens"} featured photograph`;
-      img.onerror = () => img.remove();
-      if (existingInner) {
-        heroArt.insertBefore(img, existingInner);
-      } else {
-        heroArt.prepend(img);
+    // Hero photo collage (playful wall of photos)
+    const heroGallery = document.getElementById("heroGallery");
+
+    if (heroArt && heroGallery) {
+      const heroImages = (Array.isArray(hero.gallery) ? hero.gallery : [])
+        .map((entry) => (typeof entry === "string" ? { image: entry } : entry || {}))
+        .filter((entry) => entry.image);
+      
+      // Combine hero gallery images + all portfolio images for a massive pool
+      const portfolioImages = portfolioItems.map(item => item.image).filter(Boolean);
+      const imagePool = [...new Set([...heroImages.map(h => h.image), ...portfolioImages])];
+
+      // Determine how many items to show (max 6)
+      const targetCount = heroImages.length > 0 ? Math.min(heroImages.length, 6) : Math.min(6, imagePool.length);
+
+      if (targetCount > 0) {
+        heroArt.classList.add("has-collage");
+        heroGallery.className = "collage-grid";
+        if (targetCount < 4) heroGallery.classList.add("is-compact");
+
+        // Helper for random selection
+        const getRandomPool = (count) => {
+          const shuffled = [...imagePool].sort(() => 0.5 - Math.random());
+          return shuffled.slice(0, count);
+        };
+
+        // Initial items (use the 6 from site-config first)
+        const initialImages = heroImages.length > 0 
+            ? heroImages.slice(0, targetCount).map(h => h.image)
+            : getRandomPool(targetCount);
+
+        heroGallery.innerHTML = Array.from({ length: targetCount }).map((_, i) => {
+          return `
+            <figure class="collage-item">
+              <img
+                src="${escapeHtml(initialImages[i])}"
+                alt="${escapeHtml(cfg.brandName || "Golden Lens")} photography"
+                loading="${i === 0 ? "eager" : "lazy"}"
+                decoding="async"
+              />
+            </figure>`;
+        }).join("");
+
+        heroGallery.querySelectorAll(".collage-item img").forEach((img) => {
+          img.addEventListener("error", () => {
+            const figure = img.closest(".collage-item");
+            if (figure) figure.remove();
+          });
+        });
+
+        // --- Auto-Rotate with Timeline ---
+        if (imagePool.length > targetCount) {
+          // 1. Create the 3-second progress timeline bar
+          const timerBar = document.createElement("div");
+          timerBar.className = "collage-timer-bar";
+          heroArt.appendChild(timerBar);
+
+          let isSwapping = false;
+
+          function startTimeline() {
+            if (isSwapping) return;
+            timerBar.style.animation = 'none';
+            timerBar.offsetHeight; // trigger reflow
+            timerBar.style.animation = 'fillProgress 5s linear forwards';
+          }
+
+          // 2. Listen for the exact moment the timeline reaches 100%
+          timerBar.addEventListener('animationend', (e) => {
+            if (e.target !== timerBar || isSwapping) return;
+            isSwapping = true;
+
+            const items = heroGallery.querySelectorAll('.collage-item');
+            if (!items.length) { isSwapping = false; return; }
+            
+            // 3. Stagger the 3D flip out
+            items.forEach((item, index) => {
+              item.style.transitionDelay = `${index * 50}ms`;
+              item.classList.add('is-swapping');
+            });
+
+            // 4. Wait for flip out to finish, then swap images
+            setTimeout(() => {
+              const nextImages = getRandomPool(targetCount);
+              
+              items.forEach((item, index) => {
+                const img = item.querySelector('img');
+                if (img) {
+                  // Swap the image (user can't see it because opacity is 0)
+                  img.src = nextImages[index];
+                }
+                item.classList.remove('is-swapping'); // Flip back in
+              });
+
+              // 5. Wait for flip-in to finish, then start the timeline again
+              setTimeout(() => {
+                items.forEach(item => item.style.transitionDelay = "");
+                isSwapping = false;
+                startTimeline(); // Restart the 3-second countdown
+              }, 700); 
+
+            }, 800); 
+          });
+
+          // 6. Start the first timeline immediately on page load!
+          startTimeline();
+        }
+      } else if (hero.image) {
+        // Fallback: single featured photo
+        const existingInner = heroArt.querySelector(".hero-art-inner");
+        const img = document.createElement("img");
+        img.className = "hero-photo";
+        img.src = hero.image;
+        img.alt = `${cfg.brandName || "Golden Lens"} featured photograph`;
+        img.onerror = () => img.remove();
+        if (existingInner) {
+          heroArt.insertBefore(img, existingInner);
+        } else {
+          heroArt.prepend(img);
+        }
       }
     }
 
