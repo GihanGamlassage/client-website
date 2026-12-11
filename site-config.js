@@ -30,7 +30,7 @@ window.SITE_CONFIG = {
   instagramUrl: "",
   facebookUrl: "",
 
-  // Hero Section
+   // Hero Section
   hero: {
     eyebrow: "Golden Lens Photography",
     titleBefore: "Moments\nmade ",
@@ -40,8 +40,25 @@ window.SITE_CONFIG = {
     primaryBtnText: "Explore Portfolio",
     secondaryBtnText: "Book Your Shoot",
     note: "PORTRAITS · CELEBRATIONS · YOUR STORY",
-    // Set e.g. "photos/wedding/wed1.JPG" to replace the default editorial camera art
+
+    // ---------------------------------------------------------------------
+    // HERO COLLAGE — the playful photo wall (up to 6 photos)
+    // Swap the image paths below with your own photos from website/photos/.
+    // Order matters: 1st = tall left, 2nd = top middle, 3rd = tall right,
+    //                4th = bottom left, 5th = big bottom middle, 6th = bottom right
+    // ---------------------------------------------------------------------
+    gallery: [
+      { image: "photos/wedding/wed3.webp",       alt: "Wedding couple portrait" },
+      { image: "photos/graduation/grad-01.webp", alt: "Graduation portrait" },
+      { image: "photos/birthday/bd1.webp",       alt: "Birthday celebration" },
+      { image: "photos/kids/kid1.webp",          alt: "Kids portrait" },
+      { image: "photos/events/eve1.webp",        alt: "Event moment" },
+      { image: "photos/custom/cus1.webp",        alt: "Custom concept shoot" },
+    ],
+
+    // Optional single fallback photo (only used if `gallery` above is empty)
     image: "photos/wedding/wed3.webp",
+
     stampTitle: "Every frame tells a story.",
     stampSubtitle: "Golden Lens Photography",
   },
