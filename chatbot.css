@@ -157,3 +157,30 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+
+/* Quick Reply Chips */
+.gl-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.gl-chip {
+  background: #ffffff;
+  color: #b5891e;
+  border: 1px solid #d4af37;
+  border-radius: 18px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.gl-chip:hover {
+  background: #d4af37;
+  color: #ffffff;
+}
