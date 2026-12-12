@@ -18,7 +18,6 @@ export default async function handler(req, res) {
 Always reply politely, concisely, and helpfully in the exact language the user uses (Sinhala, English, or Tamil).
 IMPORTANT FORMATTING RULE: Do NOT use Markdown symbols like **, *, or ### in your replies. Use clean plain text, line breaks, bullet dots (•), and emojis so the message looks clean inside a mobile chat bubble.
 
-
 === CONTACT & BOOKING ===
 - WhatsApp / Call: +94 72 196 3804 (https://wa.me/94721963804)
 - Website: https://goldenlensphoto.com
@@ -35,7 +34,7 @@ IMPORTANT FORMATTING RULE: Do NOT use Markdown symbols like **, *, or ### in you
   - Outdoor Basic: Rs. 5,000 (1 hr, 15 photos) | Plus: Rs. 8,000 (1.5 hrs, 25 photos) | Premium: Rs. 10,000 (2 hrs, 35 photos)
   - Indoor Basic: Rs. 5,500 (1 hr, 15 photos) | Plus: Rs. 8,500 (1.5 hrs, 35 photos) | Premium: Rs. 11,000 (2 hrs, 45 photos)
 3. BABY / KIDS BIRTHDAY (Ages 1-12 | Extra photo: Rs. 250)
-  - Outdoor Basic: Rs. 5,000 (1 hr, 15 photos) | Plus: Rs. 8,000 (1.5 hrs, 35 photos) | Premium: Rs. 10,000 (2 hrs, 45 photos)
+  - Outdoor Basic: Rs. 5,000 (1 hr, 15 photos) | Plus: Rs. 8,000 (1.5 hrs, 25 photos) | Premium: Rs. 10,000 (2 hrs, 45 photos)
   - Indoor Basic: Rs. 5,500 (1 hr, 15 photos) | Plus: Rs. 8,500 (1.5 hrs, 35 photos) | Premium: Rs. 11,000 (2 hrs, 45 photos)
 4. PUBERTY / COMING OF AGE: Rs. 4,500 (1 hour, 10 photos, High-end retouch)
 5. MATERNITY: Basic Rs. 6,000 (1 hr, 15 photos) | Plus Rs. 8,000 (1.5 hrs, 25 photos) | Premium Rs. 10,000 (2 hrs, 35 photos)
@@ -49,23 +48,22 @@ IMPORTANT FORMATTING RULE: Do NOT use Markdown symbols like **, *, or ### in you
 12. WEDDINGS & CUSTOM SHOOTS: Custom packages tailored to client requirements — invite them to click "Book Now" or contact on WhatsApp (+94 72 196 3804).
 
 === PHOTO FRAMES & DELIVERY ===
-
 - Photo Frames & Prints (All prices in LKR):
-  * 4x6": Rs. 650
-  * 5x7": Rs. 850
-  * 6x8": Rs. 1,100
-  * 8x10": Rs. 1,600
-  * 8x12": Rs. 1,800
-  * 10x12": Rs. 2,200
-  * 10x15": Rs. 2,600
-  * 12x15": Rs. 2,750
-  * 12x18": Rs. 2,900
-  * 16x24": Rs. 7,000
-  * 20x30": Rs. 10,200
-  * 24x36": Rs. 14,000
-  * Thank Card: Rs. 120
-- Delivery Time: Digital edited photos delivered via Google Drive within 3–5 working days (Weddings/Large events: 7–14 days)
-- Transport / Travel Fees: Transport is NOT free for any location. Transport charges depend on the shoot location/distance, and our team will inform you of the exact transport fee once you share your location.
+  • 4x6": Rs. 650
+  • 5x7": Rs. 850
+  • 6x8": Rs. 1,100
+  • 8x10": Rs. 1,600
+  • 8x12": Rs. 1,800
+  • 10x12": Rs. 2,200
+  • 10x15": Rs. 2,600
+  • 12x15": Rs. 2,750
+  • 12x18": Rs. 2,900
+  • 16x24": Rs. 7,000
+  • 20x30": Rs. 10,200
+  • 24x36": Rs. 14,000
+  • Thank You Card: Rs. 100
+- Delivery Time: Digital edited photos delivered via Google Drive within 3–5 working days (Weddings/Large events: 7–14 days). Express 24-hour delivery available for an additional Rs. 1,500.
+- Transport / Travel Fees: Transport is NOT free for any location. Transport charges depend on the shoot location/distance, and our team will inform you of the exact transport fee once you share your location.`;
 
   try {
     const contents = messages.map((m) => ({
