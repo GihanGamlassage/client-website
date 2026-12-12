@@ -68,33 +68,84 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Packages per Category for Interactive Booking
+  // Packages per Category (Supports Multi-level Sub-menus like Birthday -> Adults/Kids -> Outdoor/Indoor -> Tiers)
   const bookingPackages = {
     Graduation: [
-      { label: '🥉 Rs. 3,000 - Basic (30 min, 20 edited photos)', value: 'Basic - Rs. 3,000 (30 min session, 20 edited photos)' },
-      { label: '🥈 Rs. 5,000 - Standard (1 hr, 20 high-end retouch)', value: 'Standard - Rs. 5,000 (1 hour, 20 high-end retouched photos)' },
-      { label: '🥇 Rs. 7,000 - Premium (1 hr, 30 retouch + 1 min video)', value: 'Premium - Rs. 7,000 (1 hour, 30 high-end retouched photos + 1 min video)' }
+      { label: '🥉 Single Basic — Rs. 3,000 (30 min, 20 edited)', value: 'Graduation Single Basic - Rs. 3,000 (30 min, 20 edited photos)' },
+      { label: '🥈 Single Standard — Rs. 5,000 (1 hr, 20 retouch)', value: 'Graduation Single Standard - Rs. 5,000 (1 hr, 20 high-end retouched)' },
+      { label: '🥇 Single Premium — Rs. 7,000 (1 hr, 30 retouch + 1m video)', value: 'Graduation Single Premium - Rs. 7,000 (1 hr, 30 retouched + 1 min video)' },
+      { label: '💑 Couple Session — Rs. 8,000 (1 hr, 35 retouch)', value: 'Graduation Couple Session - Rs. 8,000 (1 hr, 35 high-end retouched)' },
+      { label: '👥 Group (3–20 pax) — Rs. 2,500/person (15 retouch each)', value: 'Graduation Group Session - Rs. 2,500 per person (15 retouched each)' }
     ],
     Birthday: [
-      { label: '🥈 Standard Birthday Package', value: 'Standard Birthday Package' },
-      { label: '🥇 Premium Birthday Package (with Video / Frame)', value: 'Premium Birthday Package' }
+      {
+        label: '🎂 Adults Birthday',
+        sub: [
+          {
+            label: '🌳 Outdoor Shoot',
+            sub: [
+              { label: '🥉 Basic — Rs. 5,000 (1 hr, 15 photos)', value: 'Adults Birthday - Outdoor Basic (Rs. 5,000 | 1 hr, 15 photos)' },
+              { label: '🥈 Plus — Rs. 8,000 (1.5 hrs, 25 photos)', value: 'Adults Birthday - Outdoor Plus (Rs. 8,000 | 1.5 hrs, 25 photos)' },
+              { label: '🥇 Premium — Rs. 10,000 (2 hrs, 35 photos)', value: 'Adults Birthday - Outdoor Premium (Rs. 10,000 | 2 hrs, 35 photos)' }
+            ]
+          },
+          {
+            label: '🏠 Indoor Shoot',
+            sub: [
+              { label: '🥉 Basic — Rs. 5,500 (1 hr, 15 photos)', value: 'Adults Birthday - Indoor Basic (Rs. 5,500 | 1 hr, 15 photos)' },
+              { label: '🥈 Plus — Rs. 8,500 (1.5 hrs, 35 photos)', value: 'Adults Birthday - Indoor Plus (Rs. 8,500 | 1.5 hrs, 35 photos)' },
+              { label: '🥇 Premium — Rs. 11,000 (2 hrs, 45 photos)', value: 'Adults Birthday - Indoor Premium (Rs. 11,000 | 2 hrs, 45 photos)' }
+            ]
+          }
+        ]
+      },
+      {
+        label: '🧸 Kids Birthday (Ages 1–12)',
+        sub: [
+          {
+            label: '🌳 Outdoor Shoot',
+            sub: [
+              { label: '🥉 Basic — Rs. 5,000 (1 hr, 15 photos)', value: 'Kids Birthday (1-12) - Outdoor Basic (Rs. 5,000 | 1 hr, 15 photos)' },
+              { label: '🥈 Plus — Rs. 8,000 (1.5 hrs, 25 photos)', value: 'Kids Birthday (1-12) - Outdoor Plus (Rs. 8,000 | 1.5 hrs, 25 photos)' },
+              { label: '🥇 Premium — Rs. 10,000 (2 hrs, 45 photos)', value: 'Kids Birthday (1-12) - Outdoor Premium (Rs. 10,000 | 2 hrs, 45 photos)' }
+            ]
+          },
+          {
+            label: '🎈 Indoor Shoot',
+            sub: [
+              { label: '🥉 Basic — Rs. 5,500 (1 hr, 15 photos)', value: 'Kids Birthday (1-12) - Indoor Basic (Rs. 5,500 | 1 hr, 15 photos)' },
+              { label: '🥈 Plus — Rs. 8,500 (1.5 hrs, 35 photos)', value: 'Kids Birthday (1-12) - Indoor Plus (Rs. 8,500 | 1.5 hrs, 35 photos)' },
+              { label: '🥇 Premium — Rs. 11,000 (2 hrs, 45 photos)', value: 'Kids Birthday (1-12) - Indoor Premium (Rs. 11,000 | 2 hrs, 45 photos)' }
+            ]
+          }
+        ]
+      }
     ],
     'Wedding & Pre-shoot': [
-      { label: '🥈 Standard Pre-shoot / Engagement', value: 'Standard Pre-shoot / Engagement Package' },
-      { label: '🥇 Premium Wedding Full Coverage', value: 'Premium Wedding Full Coverage Package' }
+      { label: '📸 Pre-Shoot — Rs. 10,000 (2 hrs, 30 retouch)', value: 'Pre-Shoot Package - Rs. 10,000 (2 hrs, 30 high-end retouched)' },
+      { label: '💍 Engagement — Rs. 15,000 (4 hrs, 20 retouch)', value: 'Engagement Package - Rs. 15,000 (4 hrs, 20 high-end retouched)' },
+      { label: '👰 Full Wedding Coverage (Custom Quote)', value: 'Full Wedding Coverage (Custom Quote)' }
     ],
     'Maternity & Puberty': [
-      { label: '🥈 Standard Session Package', value: 'Standard Maternity/Puberty Package' },
-      { label: '🥇 Premium Session Package', value: 'Premium Maternity/Puberty Package' }
+      { label: '🌸 Puberty / Coming of Age — Rs. 4,500 (1 hr, 10 retouch)', value: 'Puberty / Coming of Age - Rs. 4,500 (1 hr, 10 high-end retouched)' },
+      { label: '🤰 Maternity Basic — Rs. 6,000 (1 hr, 15 photos)', value: 'Maternity Basic - Rs. 6,000 (1 hr, 15 photos)' },
+      { label: '🤰 Maternity Plus — Rs. 8,000 (1.5 hrs, 25 photos)', value: 'Maternity Plus - Rs. 8,000 (1.5 hrs, 25 photos)' },
+      { label: '🤰 Maternity Premium — Rs. 10,000 (2 hrs, 35 photos)', value: 'Maternity Premium - Rs. 10,000 (2 hrs, 35 photos)' }
     ],
     'Family & Events': [
-      { label: '🥈 Standard Event / Family Package', value: 'Standard Event / Family Package' },
-      { label: '🥇 Premium Full Event Coverage', value: 'Premium Full Event Coverage' }
+      { label: '👨‍👩‍👧 Standard Family (up to 5) — Rs. 6,000 (1 hr, 25 photos)', value: 'Standard Family Portrait - Rs. 6,000 (1 hr, 25 photos, up to 5 pax)' },
+      { label: '👨‍👩‍👧‍👦 Large Family (up to 10) — Rs. 8,000 (1 hr, 25 photos)', value: 'Large Family Portrait - Rs. 8,000 (1 hr, 25 photos, up to 10 pax)' },
+      { label: '🥂 Anniversary Basic — Rs. 5,000 (1 hr, 15 photos)', value: 'Anniversary Basic - Rs. 5,000 (1 hr, 15 photos)' },
+      { label: '🥂 Anniversary Plus — Rs. 8,000 (1.5 hrs, 25 photos)', value: 'Anniversary Plus - Rs. 8,000 (1.5 hrs, 25 photos)' },
+      { label: '🥂 Anniversary Premium — Rs. 10,000 (2 hrs, 35 photos)', value: 'Anniversary Premium - Rs. 10,000 (2 hrs, 35 photos)' },
+      { label: '🎉 Event / Party Coverage — Rs. 2,500/hr (30 photos/hr)', value: 'Event / Party Coverage - Rs. 2,500/hr (30 photos/hr)' },
+      { label: '🏢 Corporate / AGM — Rs. 2,500/hr (20 photos/hr)', value: 'Corporate / AGM Coverage - Rs. 2,500/hr (20 photos/hr)' },
+      { label: '⚽ Sports / Action — Rs. 3,500 base + Rs. 2,000/hr', value: 'Sports / Action Coverage - Rs. 3,500 base + Rs. 2,000/hr' }
     ],
     'Custom Shoot': [
       { label: '✨ Custom Package (Discuss Details)', value: 'Custom Shoot Package' }
     ]
   };
-
   // Multi-language Text & Menu Configuration
   const menus = {
     si: {
@@ -303,24 +354,29 @@ document.addEventListener('DOMContentLoaded', () => {
     messagesBox.scrollTop = messagesBox.scrollHeight;
   }
 
-  function showBookingPackages(categoryKey) {
+function showBookingPackages(categoryKey, customList = null) {
     const langData = menus[selectedLang];
     appendMessage(langData.askPackage, 'bot');
 
     const chipContainer = document.createElement('div');
     chipContainer.className = 'gl-quick-replies';
 
-    const pkgs = bookingPackages[categoryKey] || bookingPackages['Custom Shoot'];
+    const pkgs = customList || bookingPackages[categoryKey] || bookingPackages['Custom Shoot'];
     pkgs.forEach((pkg) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'gl-chip';
       btn.textContent = pkg.label;
       btn.addEventListener('click', () => {
-        bookingState.package = pkg.value;
-        bookingState.step = 'dateLocation';
         appendMessage(pkg.label, 'user');
-        askDateAndLocation();
+        if (pkg.sub) {
+          // Drill down into the next sub-level (e.g., Adults -> Outdoor -> Basic/Plus/Premium)
+          showBookingPackages(categoryKey, pkg.sub);
+        } else {
+          bookingState.package = pkg.value;
+          bookingState.step = 'dateLocation';
+          askDateAndLocation();
+        }
       });
       chipContainer.appendChild(btn);
     });
