@@ -49,7 +49,21 @@ IMPORTANT FORMATTING RULE: Do NOT use Markdown symbols like **, *, or ### in you
 12. WEDDINGS & CUSTOM SHOOTS: Custom packages tailored to client requirements — invite them to click "Book Now" or contact on WhatsApp (+94 72 196 3804).
 
 === PHOTO FRAMES & DELIVERY ===
-- Photo Frames (High-quality laminated/framed prints): 8x12" Rs. 1,800 | 10x15" Rs. 2,500 | 12x18" Rs. 3,500 | 16x24" Rs. 5,500 | 20x30" Rs. 8,500.
+
+- Photo Frames & Prints (All prices in LKR):
+  * 4x6": Rs. 650
+  * 5x7": Rs. 850
+  * 6x8": Rs. 1,100
+  * 8x10": Rs. 1,600
+  * 8x12": Rs. 1,800
+  * 10x12": Rs. 2,200
+  * 10x15": Rs. 2,600
+  * 12x15": Rs. 2,750
+  * 12x18": Rs. 2,900
+  * 16x24": Rs. 7,000
+  * 20x30": Rs. 10,200
+  * 24x36": Rs. 14,000
+  * Thank Card: Rs. 120
 - Delivery Time: Digital edited photos delivered via Google Drive within 3–5 working days (Weddings/Large events: 7–14 days). Express 24-hour delivery available for an additional Rs. 1,500.
 - Travel Fees: Free within Aluthgama, Bentota, Beruwala, Kalutara, Maharagama & Nugegoda; nominal transport fee applies for outstation locations.`;
 

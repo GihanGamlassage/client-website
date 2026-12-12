@@ -142,6 +142,23 @@ document.addEventListener('DOMContentLoaded', () => {
       { label: '🏢 Corporate / AGM — Rs. 2,500/hr (20 photos/hr)', value: 'Corporate / AGM Coverage - Rs. 2,500/hr (20 photos/hr)' },
       { label: '⚽ Sports / Action — Rs. 3,500 base + Rs. 2,000/hr', value: 'Sports / Action Coverage - Rs. 3,500 base + Rs. 2,000/hr' }
     ],
+
+     'Photo Frames & Prints': [
+      { label: '🖼️ 4x6" — Rs. 650', value: 'Photo Frame 4x6" - Rs. 650' },
+      { label: '🖼️ 5x7" — Rs. 850', value: 'Photo Frame 5x7" - Rs. 850' },
+      { label: '🖼️ 6x8" — Rs. 1,100', value: 'Photo Frame 6x8" - Rs. 1,100' },
+      { label: '🖼️ 8x10" — Rs. 1,600', value: 'Photo Frame 8x10" - Rs. 1,600' },
+      { label: '🖼️ 8x12" — Rs. 1,800', value: 'Photo Frame 8x12" - Rs. 1,800' },
+      { label: '🖼️ 10x12" — Rs. 2,200', value: 'Photo Frame 10x12" - Rs. 2,200' },
+      { label: '🖼️ 10x15" — Rs. 2,600', value: 'Photo Frame 10x15" - Rs. 2,600' },
+      { label: '🖼️ 12x15" — Rs. 2,750', value: 'Photo Frame 12x15" - Rs. 2,750' },
+      { label: '🖼️ 12x18" — Rs. 2,900', value: 'Photo Frame 12x18" - Rs. 2,900' },
+      { label: '🖼️ 16x24" — Rs. 7,000', value: 'Photo Frame 16x24" - Rs. 7,000' },
+      { label: '🖼️ 20x30" — Rs. 10,200', value: 'Photo Frame 20x30" - Rs. 10,200' },
+      { label: '🖼️ 24x36" — Rs. 14,000', value: 'Photo Frame 24x36" - Rs. 14,000' },
+      { label: '💌 Thank You Card — Rs. 100', value: 'Thank You Card - Rs. 100' }
+    ],
+      
     'Custom Shoot': [
       { label: '✨ Custom Package (Discuss Details)', value: 'Custom Shoot Package' }
     ]
@@ -333,6 +350,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { label: '💍 Wedding & Pre-shoot', key: 'Wedding & Pre-shoot' },
       { label: '🤰 Maternity & Puberty', key: 'Maternity & Puberty' },
       { label: '👨‍👩‍👧‍👦 Family & Events', key: 'Family & Events' },
+      { label: '🖼️ Photo Frames & Prints', key: 'Photo Frames & Prints' },
       { label: '✨ Custom Shoot', key: 'Custom Shoot' }
     ];
 
