@@ -206,3 +206,17 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+/* Highlighted Book Now Button */
+.gl-book-chip {
+  background: linear-gradient(135deg, #d4af37, #b59020);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(212, 175, 55, 0.35);
+}
+
+.gl-book-chip:hover {
+  background: linear-gradient(135deg, #b59020, #967515);
+  color: #ffffff;
+  transform: translateY(-1px);
+}

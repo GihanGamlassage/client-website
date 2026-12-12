@@ -1,6 +1,6 @@
 // website/chatbot.js
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Create Chat Bubble Button with Cute Headset Robot Avatar (Matching your reference image)
+  // 1. Create Chat Bubble Button with Cute Headset Robot Avatar
   const chatToggle = document.createElement('button');
   chatToggle.id = 'gl-chat-btn';
   chatToggle.innerHTML = `
@@ -52,6 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
     si: {
       welcome: 'ආයුබෝවන්! ✨ GOLDEN LENS Photography වෙත සාදරයෙන් පිළිගනිමු.\n\nඔබට දැනගැනීමට අවශ්‍ය සේවාව පහතින් තෝරන්න:',
       placeholder: 'ඔබේ පණිවිඩය මෙතැන ලියන්න...',
+      bookNowBtn: '📅 දැන්ම වෙන්කරවා ගන්න (Book Now)',
+      bookPromptMsg: 'ඔබට Shoot එකක් වෙන්කරවා ගැනීමට (Book කිරීමට) අවශ්‍ය නම් පහත "Book Now" බොත්තම ඔබන්න 👇',
       backBtn: '🔙 ප්‍රධාන මෙනුවට (Main Menu)',
       changeLangBtn: '🌐 භාෂාව වෙනස් කරන්න',
       otherIntro: 'අනෙකුත් සේවාවන් සහ විස්තර පහතින් තෝරන්න:',
@@ -74,6 +76,8 @@ document.addEventListener('DOMContentLoaded', () => {
     en: {
       welcome: 'Welcome to GOLDEN LENS Photography! ✨\n\nPlease select a service below or type your question:',
       placeholder: 'Type your message here...',
+      bookNowBtn: '📅 Book Now',
+      bookPromptMsg: 'Ready to book your session? Click the "Book Now" button below to go straight to our booking form 👇',
       backBtn: '🔙 Back to Main Menu',
       changeLangBtn: '🌐 Change Language',
       otherIntro: 'Please select from our other services & details below:',
@@ -96,6 +100,8 @@ document.addEventListener('DOMContentLoaded', () => {
     ta: {
       welcome: 'GOLDEN LENS Photography-க்கு நல்வரவு! ✨\n\nகீழே உள்ள விருப்பத்தைத் தேர்ந்தெடுக்கவும் அல்லது உங்கள் கேள்வியை தட்டச்சு செய்யவும்:',
       placeholder: 'உங்கள் செய்தியை இங்கே தட்டச்சு செய்யவும்...',
+      bookNowBtn: '📅 இப்போதே முன்பதிவு செய்க (Book Now)',
+      bookPromptMsg: 'நீங்கள் Shoot முன்பதிவு செய்ய விரும்பினால் கீழே உள்ள "Book Now" பொத்தானை அழுத்தவும் 👇',
       backBtn: '🔙 முதன்மை மெனு (Main Menu)',
       changeLangBtn: '🌐 மொழியை மாற்றவும்',
       otherIntro: 'மற்ற சேவைகள் மற்றும் விவரங்களைத் தேர்ந்தெடுக்கவும்:',
@@ -128,6 +134,17 @@ document.addEventListener('DOMContentLoaded', () => {
   closeBtn.addEventListener('click', () => {
     chatWindow.classList.remove('open');
   });
+
+  // Navigate smoothly to #booking section on the page
+  function goToBookingSection() {
+    chatWindow.classList.remove('open');
+    const bookingEl = document.querySelector('#booking');
+    if (bookingEl) {
+      bookingEl.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.location.hash = '#booking';
+    }
+  }
 
   // Append Text Bubble
   function appendMessage(text, sender) {
@@ -171,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
     messagesBox.scrollTop = messagesBox.scrollHeight;
   }
 
-  // Step 2: Show Main Menu (5 Services + Other)
+  // Step 2: Show Main Menu (5 Services + Other + Book Now)
   function showMainMenu() {
     const langData = menus[selectedLang];
     appendMessage(langData.welcome, 'bot');
@@ -195,6 +212,14 @@ document.addEventListener('DOMContentLoaded', () => {
       chipContainer.appendChild(btn);
     });
 
+    // Direct Book Now button in Main Menu
+    const bookBtn = document.createElement('button');
+    bookBtn.type = 'button';
+    bookBtn.className = 'gl-chip gl-book-chip';
+    bookBtn.textContent = langData.bookNowBtn;
+    bookBtn.addEventListener('click', goToBookingSection);
+    chipContainer.appendChild(bookBtn);
+
     // Change Language option
     const langBtn = document.createElement('button');
     langBtn.type = 'button';
@@ -209,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
     messagesBox.scrollTop = messagesBox.scrollHeight;
   }
 
-  // Step 3: Show "Other" Sub-Menu (5 Extra Buttons + Back to Main Menu)
+  // Step 3: Show "Other" Sub-Menu
   function showOtherMenu() {
     const langData = menus[selectedLang];
     appendMessage(langData.otherIntro, 'bot');
@@ -241,11 +266,17 @@ document.addEventListener('DOMContentLoaded', () => {
     messagesBox.scrollTop = messagesBox.scrollHeight;
   }
 
-  // Step 4: Append "Back to Main Menu" button after EVERY reply
-  function appendBackToMenuButton() {
+  // Step 4: Append "Book Now" + "Back to Main Menu" buttons after EVERY reply
+  function appendActionButtonsAfterReply() {
     const langData = menus[selectedLang];
     const chipContainer = document.createElement('div');
     chipContainer.className = 'gl-quick-replies';
+
+    const bookBtn = document.createElement('button');
+    bookBtn.type = 'button';
+    bookBtn.className = 'gl-chip gl-book-chip';
+    bookBtn.textContent = langData.bookNowBtn;
+    bookBtn.addEventListener('click', goToBookingSection);
 
     const backBtn = document.createElement('button');
     backBtn.type = 'button';
@@ -255,16 +286,34 @@ document.addEventListener('DOMContentLoaded', () => {
       showMainMenu();
     });
 
+    chipContainer.appendChild(bookBtn);
     chipContainer.appendChild(backBtn);
     messagesBox.appendChild(chipContainer);
     messagesBox.scrollTop = messagesBox.scrollHeight;
   }
 
-  // Send Question to Backend API
+  // Send Question to Backend API (with instant Booking intent detection)
   async function sendQuestion(promptText, displayLabel = null) {
     if (!promptText) return;
 
     appendMessage(displayLabel || promptText, 'user');
+
+    // Check if user directly asks to book a session
+    const lowerText = promptText.toLowerCase();
+    const isDirectBookingIntent =
+      !displayLabel &&
+      (lowerText.includes('book') ||
+        lowerText.includes('වෙන්කර') ||
+        lowerText.includes('වෙන් කර') ||
+        lowerText.includes('reserve') ||
+        lowerText.includes('appointment'));
+
+    if (isDirectBookingIntent) {
+      appendMessage(menus[selectedLang].bookPromptMsg, 'bot');
+      appendActionButtonsAfterReply();
+      return;
+    }
+
     conversationHistory.push({ role: 'user', text: promptText });
 
     const typingDiv = appendMessage('...', 'bot');
@@ -283,15 +332,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (response.ok && data.reply) {
         appendMessage(data.reply, 'bot');
         conversationHistory.push({ role: 'model', text: data.reply });
-        appendBackToMenuButton();
+        appendActionButtonsAfterReply();
       } else {
         appendMessage(data.error || 'සමාවෙන්න, දෝෂයක් සිදු වුණා. කරුණාකර නැවත උත්සාහ කරන්න.', 'bot');
-        appendBackToMenuButton();
+        appendActionButtonsAfterReply();
       }
     } catch (err) {
       messagesBox.removeChild(typingDiv);
       appendMessage('Network දෝෂයක්. කරුණාකර අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කරන්න.', 'bot');
-      appendBackToMenuButton();
+      appendActionButtonsAfterReply();
     }
   }
 
