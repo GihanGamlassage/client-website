@@ -1,4 +1,4 @@
-/* website/chatbot.css - White & Gold Theme */
+/* website/chatbot.css - White & Gold Professional Theme */
 #gl-chat-btn {
   position: fixed;
   bottom: 165px;
@@ -8,20 +8,20 @@
   border-radius: 50%;
   background: linear-gradient(135deg, #d4af37, #b59020);
   color: #ffffff;
-  border: none;
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
   cursor: pointer;
   z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
+  padding: 0;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 #gl-chat-btn:hover {
   transform: scale(1.08);
-  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.65);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.7);
 }
 
 #gl-chat-window {
@@ -31,7 +31,7 @@
   width: 350px;
   max-width: calc(100vw - 32px);
   height: 480px;
-  max-height: calc(100vh - 120px);
+  max-height: calc(100vh - 250px);
   background: #ffffff;
   border: 1.5px solid #e6c86e;
   border-radius: 16px;
@@ -71,7 +71,7 @@
 
 .gl-chat-header span {
   font-size: 11px;
-  opacity: 0.9;
+  opacity: 0.92;
   display: block;
 }
 
@@ -95,11 +95,11 @@
 }
 
 .gl-msg {
-  max-width: 82%;
+  max-width: 85%;
   padding: 10px 14px;
   border-radius: 14px;
   font-size: 13.5px;
-  line-height: 1.45;
+  line-height: 1.5;
   word-wrap: break-word;
 }
 
@@ -116,6 +116,55 @@
   color: #ffffff;
   align-self: flex-end;
   border-bottom-right-radius: 4px;
+}
+
+/* Quick Reply & Menu Chips */
+.gl-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+.gl-chip {
+  background: #ffffff;
+  color: #9e7614;
+  border: 1px solid #d4af37;
+  border-radius: 18px;
+  padding: 7px 13px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  box-shadow: 0 2px 5px rgba(212, 175, 55, 0.08);
+}
+
+.gl-chip:hover {
+  background: #d4af37;
+  color: #ffffff;
+}
+
+/* Language Selector Buttons */
+.gl-lang-chip {
+  background: #fdf8e8;
+  font-weight: 600;
+  border-width: 1.5px;
+}
+
+/* Back to Menu & Change Language Navigation Buttons */
+.gl-nav-chip {
+  background: #f4f1ea;
+  color: #555555;
+  border: 1px solid #d0c7b2;
+  font-size: 12px;
+}
+
+.gl-nav-chip:hover {
+  background: #555555;
+  color: #ffffff;
+  border-color: #555555;
 }
 
 .gl-chat-input-area {
@@ -156,31 +205,4 @@
 #gl-chat-send:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-}
-
-
-/* Quick Reply Chips */
-.gl-quick-replies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.gl-chip {
-  background: #ffffff;
-  color: #b5891e;
-  border: 1px solid #d4af37;
-  border-radius: 18px;
-  padding: 6px 12px;
-  font-size: 12.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-align: left;
-}
-
-.gl-chip:hover {
-  background: #d4af37;
-  color: #ffffff;
 }
