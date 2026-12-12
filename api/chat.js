@@ -19,10 +19,11 @@ Equipment: Sony Alpha a6400 mirrorless camera, prime lenses, and professional Go
 
 === PACKAGES & PRICING (All prices in LKR) ===
 1. GRADUATION (Extra edited photo: Rs. 250 each)
-   - Single - Standard: Rs. 3,000 (1 hour, 20 photos, Standard edit)
-   - Single - Premium: Rs. 5,000 (1 hour, 30 photos, High-end retouch)
-   - Couple Session: Rs. 8,000 (1 hour, 35 photos, High-end retouch)
-   - Group (3+ persons, max 20): Rs. 2,500 per person (~20 mins & 15 high-end retouched photos per person)
+  - Single - Basic: Rs. 3,000 (30 min session, 20 edited photos)
+  - Single - Standard: Rs. 5,000 (1 hour, 20 high-end retouched photos)
+  - Single - Premium: Rs. 7,000 (1 hour, 30 high-end retouched photos + 1 min cinematic video)
+  - Couple Session: Rs. 8,000 (1 hour, 35 photos, High-end retouch)
+  - Group (3+ persons, max 20): Rs. 2,500 per person (~20 mins & 15 high-end retouched photos per person)
 2. BIRTHDAY - ADULTS (Extra edited photo: Rs. 250 each)
    - Outdoor Basic: Rs. 5,000 (1 hr, 15 photos) | Plus: Rs. 8,000 (1.5 hrs, 25 photos) | Premium: Rs. 10,000 (2 hrs, 35 photos)
    - Indoor Basic: Rs. 5,500 (1 hr, 15 photos) | Plus: Rs. 8,500 (1.5 hrs, 35 photos) | Premium: Rs. 11,000 (2 hrs, 45 photos)
@@ -96,4 +97,4 @@ FORMATTING & STYLE RULES (STRICT):
   } catch (error) {
     return res.status(500).json({ error: `Server Error: ${error.message}` });
   }
-}
+}ss
