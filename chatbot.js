@@ -498,9 +498,9 @@ function showBookingPackages(categoryKey, customList = null) {
     chipContainer.className = 'gl-quick-replies';
 
     const langs = [
-      { code: 'si', label: '🇱🇰 සිංහල' },
-      { code: 'en', label: '🇬🇧 English' },
-      { code: 'ta', label: '🇱🇰 தமிழ்' }
+      { code: 'si', label: 'සිංහල' },
+      { code: 'en', label: 'English' },
+      { code: 'ta', label: 'தமிழ்' }
     ];
 
     langs.forEach((l) => {
