@@ -1,42 +1,33 @@
-/* website/chatbot.css - White & Gold Professional Theme */
+/* website/chatbot.css - Aligned inside .floating-socials */
 #gl-chat-btn {
-  position: fixed;
-  bottom: 135px;
-  right: 18px;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
   background: linear-gradient(135deg, #d4af37, #b59020);
-  color: #ffffff;
   border: 2px solid #ffffff;
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
-  cursor: pointer;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 0;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  z-index: 100;
 }
 
 #gl-chat-btn svg {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
 }
 
-#gl-chat-btn:hover {
-  transform: scale(1.08);
-  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.7);
+@media (max-width: 640px) {
+  #gl-chat-btn svg {
+    width: 34px;
+    height: 34px;
+  }
 }
 
 #gl-chat-window {
   position: fixed;
-  bottom: 198px;
-  right: 18px;
+  bottom: 215px;
+  right: 24px;
   width: 350px;
   max-width: calc(100vw - 32px);
   height: 460px;
-  max-height: calc(100vh - 220px);
+  max-height: calc(100vh - 230px);
   background: #ffffff;
   border: 1.5px solid #e6c86e;
   border-radius: 16px;
@@ -46,6 +37,18 @@
   overflow: hidden;
   z-index: 9999;
   font-family: system-ui, -apple-system, sans-serif;
+}
+
+@media (max-width: 640px) {
+  #gl-chat-window {
+    bottom: 185px;
+    right: 16px;
+  }
+}
+
+#gl-chat-window.open {
+  display: flex;
+  animation: glSlideUp 0.25s ease;
 }
 
 @keyframes glSlideUp {
@@ -153,6 +156,21 @@
   border-width: 1.5px;
 }
 
+/* Highlighted Book Now Button */
+.gl-book-chip {
+  background: linear-gradient(135deg, #d4af37, #b59020);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(212, 175, 55, 0.35);
+}
+
+.gl-book-chip:hover {
+  background: linear-gradient(135deg, #b59020, #967515);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
 /* Back to Menu & Change Language Navigation Buttons */
 .gl-nav-chip {
   background: #f4f1ea;
@@ -205,18 +223,4 @@
 #gl-chat-send:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-}
-/* Highlighted Book Now Button */
-.gl-book-chip {
-  background: linear-gradient(135deg, #d4af37, #b59020);
-  color: #ffffff;
-  border: none;
-  font-weight: 600;
-  box-shadow: 0 3px 8px rgba(212, 175, 55, 0.35);
-}
-
-.gl-book-chip:hover {
-  background: linear-gradient(135deg, #b59020, #967515);
-  color: #ffffff;
-  transform: translateY(-1px);
 }

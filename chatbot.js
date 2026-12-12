@@ -1,10 +1,12 @@
 // website/chatbot.js
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Create Chat Bubble Button with Cute Headset Robot Avatar
+ // 1. Create Chat Bubble Button inside #floatingSocials (Matches WhatsApp & Facebook alignment)
   const chatToggle = document.createElement('button');
   chatToggle.id = 'gl-chat-btn';
+  chatToggle.className = 'floating-btn';
+  chatToggle.type = 'button';
   chatToggle.innerHTML = `
-    <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="32" cy="32" r="28" fill="#ffffff" stroke="#b5891e" stroke-width="3"/>
       <path d="M18 30C18 21.5 24 16 32 16C40 16 46 21.5 46 30" stroke="#7c8798" stroke-width="3.5" stroke-linecap="round"/>
       <rect x="14" y="26" width="5" height="11" rx="2.5" fill="#9aa5b4"/>
@@ -18,7 +20,13 @@ document.addEventListener('DOMContentLoaded', () => {
     </svg>
   `;
   chatToggle.setAttribute('aria-label', 'Chat with GOLDEN LENS Assistant');
-  document.body.appendChild(chatToggle);
+
+  const floatingContainer = document.getElementById('floatingSocials');
+  if (floatingContainer) {
+    floatingContainer.prepend(chatToggle);
+  } else {
+    document.body.appendChild(chatToggle);
+  }
 
   // 2. Create Chat Window
   const chatWindow = document.createElement('div');
