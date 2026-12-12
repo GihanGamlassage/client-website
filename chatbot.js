@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { label: '🖼️ 16x24" — Rs. 7,000', value: 'Photo Frame 16x24" - Rs. 7,000' },
       { label: '🖼️ 20x30" — Rs. 10,200', value: 'Photo Frame 20x30" - Rs. 10,200' },
       { label: '🖼️ 24x36" — Rs. 14,000', value: 'Photo Frame 24x36" - Rs. 14,000' },
-      { label: '💌 Thank You Card — Rs. 100', value: 'Thank You Card - Rs. 100' }
+      { label: '💌 Thank You Card — Rs. 120', value: 'Thank You Card - Rs. 120' }
     ],
       
     'Custom Shoot': [
@@ -164,108 +164,90 @@ document.addEventListener('DOMContentLoaded', () => {
     ]
   };
   // Multi-language Text & Menu Configuration
+  // Multi-language Text & Clean 8-Button All-in-One Package Menu
   const menus = {
     si: {
-      welcome: 'ආයුබෝවන්! ✨ GOLDEN LENS Photography වෙත සාදරයෙන් පිළිගනිමු.\n\nඔබට දැනගැනීමට අවශ්‍ය සේවාව පහතින් තෝරන්න, නැතහොත් දැන්ම Book කරන්න:',
+      welcome: 'ආයුබෝවන්! ✨ GOLDEN LENS Photography වෙත සාදරයෙන් පිළිගනිමු.\n\nඅපගේ සියලුම Packages සහ මිල ගණන් පහතින් තෝරා බලන්න, නැතහොත් දැන්ම Book කරන්න:',
       placeholder: 'ඔබේ පණිවිඩය මෙතැන ලියන්න...',
-      bookNowBtn: '📅 දැන්ම වෙන්කරවා ගන්න (Book Now)',
-      backBtn: '🔙 ප්‍රධාන මෙනුවට (Main Menu)',
-      changeLangBtn: '🌐 භාෂාව වෙනස් කරන්න',
-      cancelBookingBtn: '❌ Booking නවත්වන්න',
-      otherIntro: 'අනෙකුත් සේවාවන් සහ විස්තර පහතින් තෝරන්න:',
-      askName: '📝 ඔබේ Shoot එක වෙන්කරවා ගැනීමට පියවර කිහිපයකින් විස්තර ලබා දෙන්න.\n\n1️⃣ පළමුව, ඔබේ නම ඇතුළත් කරන්න:',
+      bookNowBtn: '📅 Book Now',
+      backBtn: '🔙 Main Menu',
+      changeLangBtn: '🌐 Language',
+      cancelBookingBtn: '❌ Cancel',
+      askName: '📝 ඔබේ Shoot එක වෙන්කරවා ගැනීමට විස්තර ලබා දෙන්න.\n\n1️⃣ පළමුව, ඔබේ නම ඇතුළත් කරන්න:',
       askPhone: '2️⃣ ස්තූතියි! දැන් ඔබේ දුරකථන අංකය (ඉලක්කම් 10) ඇතුළත් කරන්න (උදා: 0712345678):',
-      invalidPhone: '⚠️ ඔබ ඇතුළත් කළ අංකය වැරදියි. කරුණාකර නිවැරදි ඉලක්කම් 10ක දුරකථන අංකයක් ඇතුළත් කරන්න (උදා: 0712345678):',
-      askCategory: '3️⃣ අංකය තහවුරු වුණා! දැන් ඔබට අවශ්‍ය Photography සේවාව තෝරන්න:',
+      invalidPhone: '⚠️ ඔබ ඇතුළත් කළ අංකය වැරදියි. කරුණාකර නිවැරදි ඉලක්කම් 10ක දුරකථන අංකයක් ඇතුළත් කරන්න:',
+      askCategory: '3️⃣ අංකය තහවුරු වුණා! දැන් ඔබට අවශ්‍ය සේවාව තෝරන්න:',
       askPackage: '4️⃣ කරුණාකර ඔබ කැමති Package එක තෝරන්න:',
-      askDateLoc: '5️⃣ ඔබට අවශ්‍ය දිනය සහ ස්ථානය (Date & Location) ටයිප් කර එවන්න (නැතහොත් පහත Skip බොත්තම ඔබන්න):',
-      skipDateBtn: '⏭️ තවම තීරණය කර නැත (Skip)',
-      bookingReady: '✅ ඔබේ Booking විස්තර සූදානම්!\n\nපහත බොත්තම එබූ විට ඔබේ විස්තර සමඟ කෙළින්ම GOLDEN LENS WhatsApp වෙත යොමු වේ:',
+      askDateLoc: '5️⃣ ඔබට අවශ්‍ය දිනය සහ ස්ථානය (Date & Location) ටයිප් කර එවන්න (නැතහොත් Skip ඔබන්න):\n\nℹ️ සටහන: Transport ගාස්තු නොමිලේ නොවේ. ඔබගේ ස්ථානය (Location) අනුව transport ගාස්තුව වෙනස් වන අතර අපි එය ඔබට දැනුම් දෙන්නෙමු.',
+      skipDateBtn: '⏭️ Skip',
+      bookingReady: '✅ ඔබේ Booking විස්තර සූදානම්!\n\nපහත බොත්තම එබූ විට කෙළින්ම GOLDEN LENS WhatsApp වෙත යොමු වේ:',
       sendWhatsappBtn: '📲 Send Booking via WhatsApp',
       main: [
-        { label: '🎓 Graduation Packages', q: 'Graduation packages 3 (Rs. 3,000, Rs. 5,000, Rs. 7,000) සහ විස්තර පැහැදිලිව සිංහලෙන් කියන්න.' },
-        { label: '🎂 Birthday Packages', q: 'Birthday shoot packages (Adults & Kids) සහ මිල ගණන් සිංහලෙන් කියන්න.' },
+        { label: '🎓 Graduation', q: 'Graduation packages (Single Basic Rs. 3,000, Standard Rs. 5,000, Premium Rs. 7,000, Couple, Group) සහ විස්තර පැහැදිලිව සිංහලෙන් කියන්න.' },
+        { label: '🎂 Birthday', q: 'Birthday shoot packages (Adults & Kids - Outdoor & Indoor) සහ මිල ගණන් සිංහලෙන් කියන්න.' },
         { label: '💍 Wedding & Pre-shoot', q: 'Wedding, Engagement සහ Pre-shoot packages ගැන සිංහලෙන් විස්තර කියන්න.' },
-        { label: '📞 WhatsApp Contact', q: 'GOLDEN LENS WhatsApp අංකය සහ සම්බන්ධ කරගන්නා ආකාරය සිංහලෙන් කියන්න.' },
-        { label: '📸 Camera & Equipment', q: 'GOLDEN LENS භාවිතා කරන කැමරා සහ උපකරණ ගැන සිංහලෙන් කියන්න.' },
-        { label: '➕ වෙනත් විස්තර (Other)', action: 'other' }
-      ],
-      other: [
-        { label: '🖼️ Photo Frame Prices', q: 'Photo frames සියලුම ප්‍රමාණයන් සහ මිල ගණන් සිංහලෙන් කියන්න.' },
-        { label: '🚚 Delivery Time', q: 'Photos edit කරලා delivery කරන්න ගතවන දවස් සහ Express/Rush ගාස්තු සිංහලෙන් කියන්න.' },
-        { label: '🤰 Maternity & Puberty', q: 'Maternity සහ Puberty (වැඩිවියට පැමිණීමේ) shoot packages සිංහලෙන් කියන්න.' },
-        { label: '👨‍👩‍👧‍👦 Family & Events', q: 'Family portrait, Anniversary, Event සහ Sports packages සිංහලෙන් කියන්න.' },
-        { label: '📍 Location & Travel', q: 'GOLDEN LENS තියෙන ස්ථානය සහ Travel fees ගැන සිංහලෙන් කියන්න.' }
+        { label: '🤰 Maternity', q: 'Maternity shoot packages (Basic, Plus, Premium) සහ මිල ගණන් සිංහලෙන් කියන්න.' },
+        { label: '🌸 Puberty', q: 'Puberty (වැඩිවියට පැමිණීමේ) shoot package එක සහ මිල ගණන් සිංහලෙන් කියන්න.' },
+        { label: '👨‍👩‍👧‍👦 Family', q: 'Family portrait packages (Standard & Large Family) සහ මිල ගණන් සිංහලෙන් කියන්න.' },
+        { label: '🎉 Events & Party', q: 'Event coverage, Party, Anniversary, Corporate සහ Sports packages සිංහලෙන් කියන්න.' },
+        { label: '🖼️ Photo Frame Prices', q: 'Photo frames (4x6 සිට 24x36 දක්වා) සහ Thank You card මිල ගණන් සිංහලෙන් කියන්න.' }
       ]
     },
     en: {
-      welcome: 'Welcome to GOLDEN LENS Photography! ✨\n\nPlease select a service below or click Book Now to schedule your session:',
+      welcome: 'Welcome to GOLDEN LENS Photography! ✨\n\nExplore all our packages & prices below or click Book Now to schedule your shoot:',
       placeholder: 'Type your message here...',
       bookNowBtn: '📅 Book Now',
-      backBtn: '🔙 Back to Main Menu',
-      changeLangBtn: '🌐 Change Language',
-      cancelBookingBtn: '❌ Cancel Booking',
-      otherIntro: 'Please select from our other services & details below:',
+      backBtn: '🔙 Main Menu',
+      changeLangBtn: '🌐 Language',
+      cancelBookingBtn: '❌ Cancel',
       askName: '📝 Let’s book your session in a few quick steps!\n\n1️⃣ First, please enter your Name:',
       askPhone: '2️⃣ Thank you! Now please enter your 10-digit Telephone Number (e.g., 0712345678):',
-      invalidPhone: '⚠️ Invalid phone number. Please enter a valid 10-digit Sri Lankan phone number (e.g., 0712345678):',
-      askCategory: '3️⃣ Number verified! Please select the Photography Category:',
+      invalidPhone: '⚠️ Invalid phone number. Please enter a valid 10-digit Sri Lankan phone number:',
+      askCategory: '3️⃣ Number verified! Please select the Category:',
       askPackage: '4️⃣ Please choose your preferred Package:',
-      askDateLoc: '5️⃣ Please type your preferred Date & Location (or click Skip below):',
-      skipDateBtn: '⏭️ Not decided yet (Skip)',
-      bookingReady: '✅ Your Booking Summary is Ready!\n\nClick the button below to send your details directly to GOLDEN LENS via WhatsApp:',
+      askDateLoc: '5️⃣ Please type your preferred Date & Location (or click Skip below):\n\nℹ️ Note: Transport is not free. Transport charges depend on your location, and we will inform you of the exact fee.',
+      skipDateBtn: '⏭️ Skip',
+      bookingReady: '✅ Your Booking Summary is Ready!\n\nClick below to send your details directly via WhatsApp:',
       sendWhatsappBtn: '📲 Send Booking via WhatsApp',
       main: [
-        { label: '🎓 Graduation Packages', q: 'Please list the 3 Graduation packages (Rs. 3,000, Rs. 5,000, Rs. 7,000) clearly in English.' },
-        { label: '🎂 Birthday Packages', q: 'Please list all Birthday shoot packages (Adults & Kids) and prices in English.' },
+        { label: '🎓 Graduation', q: 'Please list all Graduation packages (Single Basic Rs. 3,000, Standard Rs. 5,000, Premium Rs. 7,000, Couple & Group) clearly in English.' },
+        { label: '🎂 Birthday', q: 'Please list all Birthday shoot packages (Adults & Kids - Outdoor & Indoor) and prices in English.' },
         { label: '💍 Wedding & Pre-shoot', q: 'Please share details about Wedding, Engagement, and Pre-shoot packages in English.' },
-        { label: '📞 WhatsApp Contact', q: 'How can I contact GOLDEN LENS via WhatsApp? Reply in English.' },
-        { label: '📸 Camera & Equipment', q: 'What cameras and lighting equipment does GOLDEN LENS use? Reply in English.' },
-        { label: '➕ Other Details', action: 'other' }
-      ],
-      other: [
-        { label: '🖼️ Photo Frame Prices', q: 'Please list all Photo Frame sizes and prices in English.' },
-        { label: '🚚 Delivery Time', q: 'What are the photo delivery timelines and Express/Rush fees? Reply in English.' },
-        { label: '🤰 Maternity & Puberty', q: 'Please share Maternity and Puberty shoot packages and prices in English.' },
-        { label: '👨‍👩‍👧‍👦 Family & Events', q: 'Please share Family, Anniversary, Event, and Sports photography packages in English.' },
-        { label: '📍 Location & Travel', q: 'Where is GOLDEN LENS located and how do travel fees work? Reply in English.' }
+        { label: '🤰 Maternity', q: 'Please list all Maternity shoot packages (Basic, Plus, Premium) and prices in English.' },
+        { label: '🌸 Puberty', q: 'Please share Puberty / Coming of Age shoot package details and price in English.' },
+        { label: '👨‍👩‍👧‍👦 Family', q: 'Please list Family portrait packages (Standard & Large Family) and prices in English.' },
+        { label: '🎉 Events & Party', q: 'Please share Event, Party, Anniversary, Corporate, and Sports photography packages in English.' },
+        { label: '🖼️ Photo Frame Prices', q: 'Please list all Photo Frame sizes (4x6 to 24x36) and Thank You Card prices in English.' }
       ]
     },
     ta: {
-      welcome: 'GOLDEN LENS Photography-க்கு நல்வரவு! ✨\n\nகீழே உள்ள விருப்பத்தைத் தேர்ந்தெடுக்கவும் அல்லது இப்போதே முன்பதிவு செய்யவும்:',
+      welcome: 'GOLDEN LENS Photography-க்கு நல்வரவு! ✨\n\nஎங்கள் அனைத்து Packages மற்றும் விலை விவரங்களை கீழே தேர்ந்தெடுக்கவும்:',
       placeholder: 'உங்கள் செய்தியை இங்கே தட்டச்சு செய்யவும்...',
-      bookNowBtn: '📅 இப்போதே முன்பதிவு செய்க (Book Now)',
-      backBtn: '🔙 முதன்மை மெனு (Main Menu)',
-      changeLangBtn: '🌐 மொழியை மாற்றவும்',
-      cancelBookingBtn: '❌ முன்பதிவை ரத்து செய்',
-      otherIntro: 'மற்ற சேவைகள் மற்றும் விவரங்களைத் தேர்ந்தெடுக்கவும்:',
-      askName: '📝 உங்கள் Shoot முன்பதிவு செய்ய கீழே உள்ள விவரங்களை வழங்கவும்.\n\n1️⃣ முதலில், உங்கள் பெயரை உள்ளிடவும்:',
+      bookNowBtn: '📅 Book Now',
+      backBtn: '🔙 Main Menu',
+      changeLangBtn: '🌐 Language',
+      cancelBookingBtn: '❌ Cancel',
+      askName: '📝 உங்கள் Shoot முன்பதிவு செய்ய விவரங்களை வழங்கவும்.\n\n1️⃣ முதலில், உங்கள் பெயரை உள்ளிடவும்:',
       askPhone: '2️⃣ நன்றி! இப்போது உங்கள் 10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும் (உதா: 0712345678):',
-      invalidPhone: '⚠️ தவறான எண். தயவுசெய்து சரியான 10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும் (உதா: 0712345678):',
-      askCategory: '3️⃣ எண் உறுதிப்படுத்தப்பட்டது! இப்போது Photography வகையைத் தேர்ந்தெடுக்கவும்:',
+      invalidPhone: '⚠️ தவறான எண். சரியான 10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்:',
+      askCategory: '3️⃣ எண் உறுதிப்படுத்தப்பட்டது! இப்போது வகையைத் தேர்ந்தெடுக்கவும்:',
       askPackage: '4️⃣ உங்கள் விருப்பமான Package-ஐத் தேர்ந்தெடுக்கவும்:',
-      askDateLoc: '5️⃣ விரும்பிய தேதி மற்றும் இடத்தை தட்டச்சு செய்யவும் (அல்லது Skip அழுத்தவும்):',
-      skipDateBtn: '⏭️ இன்னும் முடிவு செய்யவில்லை (Skip)',
-      bookingReady: '✅ உங்கள் முன்பதிவு விவரங்கள் தயார்!\n\nகீழே உள்ள பொத்தானை அழுத்தி WhatsApp மூலம் நேரடியாக அனுப்பவும்:',
+      askDateLoc: '5️⃣ விரும்பிய தேதி மற்றும் இடத்தை தட்டச்சு செய்யவும் (அல்லது Skip அழுத்தவும்):\n\nℹ️ குறிப்பு: போக்குவரத்து (Transport) இலவசம் அல்ல. உங்கள் இடத்திற்கு ஏற்ப கட்டணம் மாறுபடும், நாங்கள் அதை உங்களுக்கு தெரிவிப்போம்.',
+      skipDateBtn: '⏭️ Skip',
+      bookingReady: '✅ உங்கள் முன்பதிவு விவரங்கள் தயார்!\n\nகீழே அழுத்தி WhatsApp மூலம் நேரடியாக அனுப்பவும்:',
       sendWhatsappBtn: '📲 Send Booking via WhatsApp',
       main: [
-        { label: '🎓 Graduation Packages', q: 'Graduation packages (Rs. 3,000, Rs. 5,000, Rs. 7,000) விவரங்களை தமிழில் கூறவும்.' },
-        { label: '🎂 Birthday Packages', q: 'Birthday shoot packages மற்றும் விலை விவரங்களை தமிழில் கூறவும்.' },
+        { label: '🎓 Graduation', q: 'Graduation packages (Rs. 3,000, Rs. 5,000, Rs. 7,000, Couple, Group) விவரங்களை தமிழில் கூறவும்.' },
+        { label: '🎂 Birthday', q: 'Birthday shoot packages (Adults & Kids - Outdoor & Indoor) விலை விவரங்களை தமிழில் கூறவும்.' },
         { label: '💍 Wedding & Pre-shoot', q: 'Wedding, Engagement மற்றும் Pre-shoot packages பற்றி தமிழில் கூறவும்.' },
-        { label: '📞 WhatsApp Contact', q: 'GOLDEN LENS WhatsApp எண் மற்றும் தொடர்பு விவரங்களை தமிழில் கூறவும்.' },
-        { label: '📸 Camera & Equipment', q: 'GOLDEN LENS பயன்படுத்தும் கேமரா மற்றும் உபகரணங்கள் பற்றி தமிழில் கூறவும்.' },
-        { label: '➕ மேலும் விவரங்கள் (Other)', action: 'other' }
-      ],
-      other: [
-        { label: '🖼️ Photo Frame Prices', q: 'Photo frames அளவுகள் மற்றும் விலை விவரங்களை தமிழில் கூறவும்.' },
-        { label: '🚚 Delivery Time', q: 'புகைப்படங்கள் வழங்கப்படும் நாட்கள் (Delivery time) பற்றி தமிழில் கூறவும்.' },
-        { label: '🤰 Maternity & Puberty', q: 'Maternity மற்றும் Puberty shoot packages பற்றி தமிழில் கூறவும்.' },
-        { label: '👨‍👩‍👧‍👦 Family & Events', q: 'Family, Anniversary மற்றும் Event packages பற்றி தமிழில் கூறவும்.' },
-        { label: '📍 Location & Travel', q: 'GOLDEN LENS இருப்பிடம் மற்றும் பயணக் கட்டணங்கள் பற்றி தமிழில் கூறவும்.' }
+        { label: '🤰 Maternity', q: 'Maternity shoot packages (Basic, Plus, Premium) விலை விவரங்களை தமிழில் கூறவும்.' },
+        { label: '🌸 Puberty', q: 'Puberty shoot package மற்றும் விலை விவரங்களை தமிழில் கூறவும்.' },
+        { label: '👨‍👩‍👧‍👦 Family', q: 'Family portrait packages மற்றும் விலை விவரங்களை தமிழில் கூறவும்.' },
+        { label: '🎉 Events & Party', q: 'Event, Party, Anniversary மற்றும் Sports packages பற்றி தமிழில் கூறவும்.' },
+        { label: '🖼️ Photo Frame Prices', q: 'Photo frames (4x6 முதல் 24x36 வரை) மற்றும் Thank You card விலை விவரங்களை தமிழில் கூறவும்.' }
       ]
     }
   };
-
   // Toggle Open/Close
   chatToggle.addEventListener('click', () => {
     chatWindow.classList.toggle('open');

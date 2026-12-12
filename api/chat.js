@@ -64,8 +64,8 @@ IMPORTANT FORMATTING RULE: Do NOT use Markdown symbols like **, *, or ### in you
   * 20x30": Rs. 10,200
   * 24x36": Rs. 14,000
   * Thank Card: Rs. 120
-- Delivery Time: Digital edited photos delivered via Google Drive within 3–5 working days (Weddings/Large events: 7–14 days). Express 24-hour delivery available for an additional Rs. 1,500.
-- Travel Fees: Free within Aluthgama, Bentota, Beruwala, Kalutara, Maharagama & Nugegoda; nominal transport fee applies for outstation locations.`;
+- Delivery Time: Digital edited photos delivered via Google Drive within 3–5 working days (Weddings/Large events: 7–14 days)
+- Transport / Travel Fees: Transport is NOT free for any location. Transport charges depend on the shoot location/distance, and our team will inform you of the exact transport fee once you share your location.
 
   try {
     const contents = messages.map((m) => ({
