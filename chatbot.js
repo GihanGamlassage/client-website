@@ -1,10 +1,17 @@
 // website/chatbot.js
 document.addEventListener('DOMContentLoaded', () => {
-  // Create Chat Bubble Button
+  // Create Chat Bubble Button with Support Agent SVG Icon (like Dialog Dia)
   const chatToggle = document.createElement('button');
-  chatToggle.id = 'gl-chat-toggle';
-  chatToggle.innerHTML = '💬';
-  chatToggle.setAttribute('aria-label', 'Chat with GOLDEN LENS');
+  chatToggle.id = 'gl-chat-btn';
+  chatToggle.innerHTML = `
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+      <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+      <circle cx="12" cy="11" r="3"></circle>
+      <path d="M8 18c0-2.2 1.8-4 4-4s4 1.8 4 4"></path>
+    </svg>
+  `;
+  chatToggle.setAttribute('aria-label', 'Chat with GOLDEN LENS Support');
   document.body.appendChild(chatToggle);
 
   // Create Chat Window
@@ -19,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <button id="gl-chat-close" aria-label="Close chat">✕</button>
     </div>
     <div class="gl-chat-messages" id="gl-chat-messages">
-      <div class="gl-msg gl-bot">
+      <div class="gl-msg bot">
         ආයුබෝවන්! ✨ GOLDEN LENS Photography වෙත සාදරයෙන් පිළිගනිමු.<br><br>
         පහත බොත්තමක් තෝරන්න, නැතහොත් ඔබේ ප්‍රශ්නය ටයිප් කරන්න:
       </div>
@@ -48,20 +55,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Toggle Open/Close
   chatToggle.addEventListener('click', () => {
-    chatWindow.classList.toggle('gl-open');
-    if (chatWindow.classList.contains('gl-open')) {
+    chatWindow.classList.toggle('open');
+    if (chatWindow.classList.contains('open')) {
       chatInput.focus();
     }
   });
 
   closeBtn.addEventListener('click', () => {
-    chatWindow.classList.remove('gl-open');
+    chatWindow.classList.remove('open');
   });
 
-  // Add Message to UI (Preserves line breaks cleanly)
+  // Add Message to UI
   function appendMessage(text, sender) {
     const msgDiv = document.createElement('div');
-    msgDiv.className = `gl-msg ${sender === 'user' ? 'gl-user' : 'gl-bot'}`;
+    msgDiv.className = `gl-msg ${sender === 'user' ? 'user' : 'bot'}`;
     msgDiv.style.whiteSpace = 'pre-line';
     msgDiv.textContent = text;
     messagesBox.appendChild(msgDiv);

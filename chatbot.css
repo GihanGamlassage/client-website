@@ -1,7 +1,7 @@
 /* website/chatbot.css - White & Gold Theme */
 #gl-chat-btn {
   position: fixed;
-  bottom: 24px;
+  bottom: 165px;
   right: 24px;
   width: 60px;
   height: 60px;
@@ -26,7 +26,7 @@
 
 #gl-chat-window {
   position: fixed;
-  bottom: 96px;
+  bottom: 235px;
   right: 24px;
   width: 350px;
   max-width: calc(100vw - 32px);
