@@ -4,8 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f8f6f1" />
-  <meta name="description" content="Golden Lens Photography — thoughtful photography for graduations, birthdays, engagements, weddings and meaningful events." />
-  <title>Golden Lens Photography | Moments Made Golden</title>
+  <title>Golden Lens Photography | Weddings, Graduations & Events in Sri Lanka</title>
+  <meta name="description" content="Golden Lens Photography — thoughtful photography for weddings, engagements, graduations, birthdays, and meaningful events across Sri Lanka." />
+  <meta name="keywords" content="Golden Lens Photography, wedding photography Sri Lanka, graduation photoshoot, event photography Aluthgama, Kalutara, Colombo" />
+  <link rel="canonical" href="https://goldenlensphoto.com/" />
+
+  <meta property="og:title" content="Golden Lens Photography | Moments Made Golden" />
+  <meta property="og:description" content="Thoughtful photography for graduations, birthdays, engagements, weddings and meaningful events across Sri Lanka." />
+  <meta property="og:url" content="https://goldenlensphoto.com/" />
+  <meta property="og:image" content="https://goldenlensphoto.com/assets/logo-mark.jpg" />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="chatbot.css">
   <link rel="icon" type="image/jpeg" href="assets/logo-mark.jpg" />
   <link rel="apple-touch-icon" href="assets/logo-mark.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,7 +62,8 @@
           <div class="hero-note" id="heroNote">PORTRAITS · CELEBRATIONS · YOUR STORY</div>
         </div>
 
-        <div class="hero-art" id="heroArt" aria-label="Featured photography image area">
+        <div class="hero-art hero-collage" id="heroArt" aria-label="Featured photography collage">
+          <div class="collage-grid" id="heroGallery"></div>
           <div class="hero-art-inner"><div class="camera-outline"></div></div>
           <div class="hero-stamp">
             <strong id="heroStampTitle">Every frame tells a story.</strong>
@@ -78,7 +89,7 @@
         <div class="gallery-more-wrap" id="galleryMoreWrap"></div>
 
         <p class="upload-note">
-          Click any photograph to view full screen, or choose a category above to explore the complete collection. You can add or update captions anytime in <code>website/site-config.js</code>.
+          Click any photograph to view full screen, or choose a category above to explore the complete collection.
         </p>
       </div>
     </section>
@@ -191,7 +202,11 @@
     </div>
   </footer>
 
+  <!-- Floating Social Buttons Container -->
+  <div class="floating-socials" id="floatingSocials"></div>
+
   <script src="site-config.js"></script>
   <script src="app.js"></script>
+  <script src="chatbot.js"></script>
 </body>
 </html>
