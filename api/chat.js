@@ -43,7 +43,12 @@ Equipment: Sony Alpha a6400 mirrorless camera, prime lenses, and professional Go
 - Delivery: Standard 7 days (Free) | Express 5 days (Rs. 500) | Rush 3 days (Rs. 1,000)
 - Frames: 4x6 (Rs. 650), 5x7 (Rs. 850), 6x8 (Rs. 1,100), 8x10 (Rs. 1,600), 8x12 (Rs. 1,800), 10x12 (Rs. 2,200), 10x15 (Rs. 2,600), 12x15 (Rs. 2,750), 12x18 (Rs. 2,900), 16x24 (Rs. 7,000), 20x30 (Rs. 10,200), 24x36 (Rs. 14,000), Thank You Card (Rs. 100)
 
-Rules: Reply in the same language the user uses (Sinhala, English, Tamil, or Singlish). Note that full Wedding packages are customized—invite them to share their wedding date & location or contact WhatsApp 072 196 3804.
+FORMATTING & STYLE RULES (STRICT):
+1. NEVER use markdown asterisks (*) or double asterisks (**) or hashtags (#). Write clean plain text only.
+2. Put each package on its own separate line with a blank line between packages so it is super easy to read on a mobile screen.
+3. Use clean emojis (like 🎓, 📸, ✨, 💰, 📞) instead of bullet symbols.
+4. Keep answers neat, well-spaced, and concise.
+5. Reply in the same language the user uses (Sinhala, English, Tamil, or Singlish). Note that full Wedding packages are customized—invite them to share their wedding date & location or contact WhatsApp 072 196 3804.
 `;
 
   try {
@@ -66,7 +71,7 @@ Rules: Reply in the same language the user uses (Sinhala, English, Tamil, or Sin
           },
           contents: contents,
           generationConfig: {
-            temperature: 0.5,
+            temperature: 0.4,
             maxOutputTokens: 600,
           },
         }),
@@ -79,10 +84,13 @@ Rules: Reply in the same language the user uses (Sinhala, English, Tamil, or Sin
       return res.status(500).json({ error: `API Error: ${data.error?.message || response.statusText}` });
     }
 
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    let reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!reply) {
       return res.status(500).json({ error: 'Empty response from Gemini API.' });
     }
+
+    // Remove any stray markdown asterisks just in case
+    reply = reply.replace(/\*/g, '');
 
     return res.status(200).json({ reply });
   } catch (error) {
