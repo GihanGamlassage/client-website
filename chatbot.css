@@ -121,26 +121,31 @@
   border-bottom-right-radius: 4px;
 }
 
-/* Quick Reply & Menu Chips */
+/* Quick Reply & Menu Chips - Neat 2-Column Grid */
 .gl-quick-replies {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 7px;
-  margin-top: 2px;
-  margin-bottom: 4px;
+  margin-top: 4px;
+  margin-bottom: 6px;
+  width: 100%;
 }
 
 .gl-chip {
   background: #ffffff;
   color: #9e7614;
   border: 1px solid #d4af37;
-  border-radius: 18px;
-  padding: 7px 13px;
-  font-size: 12.5px;
+  border-radius: 14px;
+  padding: 8px 10px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
-  text-align: left;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
   box-shadow: 0 2px 5px rgba(212, 175, 55, 0.08);
 }
 
@@ -239,4 +244,5 @@
   background: #1ebe5d;
   color: #ffffff;
   transform: translateY(-1px);
+  grid-column: 1 / -1;
 }

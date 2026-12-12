@@ -26,11 +26,11 @@ IMPORTANT FORMATTING RULE: Do NOT use Markdown symbols like **, *, or ### in you
 === PACKAGES & PRICING (All prices in LKR) ===
 1. GRADUATION (Extra edited photo: Rs. 250 each)
   - Single - Basic: Rs. 3,000 (30 min session, 20 edited photos)
-  - Single - Standard: Rs. 5,000 (1 hour, 20 high-end retouched photos)
-  - Single - Premium: Rs. 7,000 (1 hour, 30 high-end retouched photos + 1 min cinematic video)
+  - Single - Standard: Rs. 5,000 (1 hour, 30 high-end retouched photos)
+  - Single - Premium: Rs. 7,000 (1 hour, 35 high-end retouched photos + 1 min cinematic video)
   - Couple Session: Rs. 8,000 (1 hour, 35 photos, High-end retouch)
   - Group (3+ persons, max 20): Rs. 2,500 per person (~20 mins & 15 high-end retouched photos per person)
-2. BIRTHDAY - ADULTS (Extra edited photo: Rs. 250 each)
+2. BIRTHDAY - ADULTS (Extra edited photo: Rs. 150 each)
   - Outdoor Basic: Rs. 5,000 (1 hr, 15 photos) | Plus: Rs. 8,000 (1.5 hrs, 25 photos) | Premium: Rs. 10,000 (2 hrs, 35 photos)
   - Indoor Basic: Rs. 5,500 (1 hr, 15 photos) | Plus: Rs. 8,500 (1.5 hrs, 35 photos) | Premium: Rs. 11,000 (2 hrs, 45 photos)
 3. BABY / KIDS BIRTHDAY (Ages 1-12 | Extra photo: Rs. 250)
@@ -38,7 +38,7 @@ IMPORTANT FORMATTING RULE: Do NOT use Markdown symbols like **, *, or ### in you
   - Indoor Basic: Rs. 5,500 (1 hr, 15 photos) | Plus: Rs. 8,500 (1.5 hrs, 35 photos) | Premium: Rs. 11,000 (2 hrs, 45 photos)
 4. PUBERTY / COMING OF AGE: Rs. 4,500 (1 hour, 10 photos, High-end retouch)
 5. MATERNITY: Basic Rs. 6,000 (1 hr, 15 photos) | Plus Rs. 8,000 (1.5 hrs, 25 photos) | Premium Rs. 10,000 (2 hrs, 35 photos)
-6. ENGAGEMENT: Rs. 15,000 (4 hours, 20 photos, High-end retouch, couple + family photos)
+6. ENGAGEMENT: Rs. 15,000 (4 hours, 25 photos, High-end retouch, couple + family photos)
 7. PRE-SHOOT: Rs. 10,000 (2 hours, 30 photos, High-end retouch)
 8. FAMILY / GROUP PORTRAIT (Extra person: Rs. 800 each)
   - Standard Family: Rs. 6,000 (1 hr, 25 photos, up to 5 persons) | Large Family: Rs. 8,000 (1 hr, 25 photos, up to 10 persons)
@@ -61,7 +61,7 @@ IMPORTANT FORMATTING RULE: Do NOT use Markdown symbols like **, *, or ### in you
   • 16x24": Rs. 7,000
   • 20x30": Rs. 10,200
   • 24x36": Rs. 14,000
-  • Thank You Card: Rs. 100
+  • Thank You Card: Rs. 120
 - Delivery Time: Digital edited photos delivered via Google Drive within 3–5 working days (Weddings/Large events: 7–14 days). Express 24-hour delivery available for an additional Rs. 1,500.
 - Transport / Travel Fees: Transport is NOT free for any location. Transport charges depend on the shoot location/distance, and our team will inform you of the exact transport fee once you share your location.`;
 

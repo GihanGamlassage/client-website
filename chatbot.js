@@ -72,8 +72,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const bookingPackages = {
     Graduation: [
       { label: '🥉 Single Basic — Rs. 3,000 (30 min, 20 edited)', value: 'Graduation Single Basic - Rs. 3,000 (30 min, 20 edited photos)' },
-      { label: '🥈 Single Standard — Rs. 5,000 (1 hr, 20 retouch)', value: 'Graduation Single Standard - Rs. 5,000 (1 hr, 20 high-end retouched)' },
-      { label: '🥇 Single Premium — Rs. 7,000 (1 hr, 30 retouch + 1m video)', value: 'Graduation Single Premium - Rs. 7,000 (1 hr, 30 retouched + 1 min video)' },
+      { label: '🥈 Single Standard — Rs. 5,000 (1 hr, 30 retouch)', value: 'Graduation Single Standard - Rs. 5,000 (1 hr, 30 high-end retouched)' },
+      { label: '🥇 Single Premium — Rs. 7,000 (1 hr, 35 retouch + 1m video)', value: 'Graduation Single Premium - Rs. 7,000 (1 hr, 35 retouched + 1 min video)' },
       { label: '💑 Couple Session — Rs. 8,000 (1 hr, 35 retouch)', value: 'Graduation Couple Session - Rs. 8,000 (1 hr, 35 high-end retouched)' },
       { label: '👥 Group (3–20 pax) — Rs. 2,500/person (15 retouch each)', value: 'Graduation Group Session - Rs. 2,500 per person (15 retouched each)' }
     ],
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { label: '👰 Full Wedding Coverage (Custom Quote)', value: 'Full Wedding Coverage (Custom Quote)' }
     ],
     'Maternity & Puberty': [
-      { label: '🌸 Puberty / Coming of Age — Rs. 4,500 (1 hr, 10 retouch)', value: 'Puberty / Coming of Age - Rs. 4,500 (1 hr, 10 high-end retouched)' },
+      { label: '🌸 Puberty / Coming of Age — Rs. 4,500 (1 hr, 10 retouch)', value: 'Puberty / Coming of Age - Rs. 4,500 (1 hr,high-end retouched)' },
       { label: '🤰 Maternity Basic — Rs. 6,000 (1 hr, 15 photos)', value: 'Maternity Basic - Rs. 6,000 (1 hr, 15 photos)' },
       { label: '🤰 Maternity Plus — Rs. 8,000 (1.5 hrs, 25 photos)', value: 'Maternity Plus - Rs. 8,000 (1.5 hrs, 25 photos)' },
       { label: '🤰 Maternity Premium — Rs. 10,000 (2 hrs, 35 photos)', value: 'Maternity Premium - Rs. 10,000 (2 hrs, 35 photos)' }
