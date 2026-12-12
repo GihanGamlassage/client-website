@@ -126,15 +126,20 @@ document.addEventListener('DOMContentLoaded', () => {
       { label: '💍 Engagement — Rs. 15,000 (4 hrs, 20 retouch)', value: 'Engagement Package - Rs. 15,000 (4 hrs, 20 high-end retouched)' },
       { label: '👰 Full Wedding Coverage (Custom Quote)', value: 'Full Wedding Coverage (Custom Quote)' }
     ],
-    'Maternity & Puberty': [
-      { label: '🌸 Puberty / Coming of Age — Rs. 4,500 (1 hr, 10 retouch)', value: 'Puberty / Coming of Age - Rs. 4,500 (1 hr,high-end retouched)' },
+
+   Maternity: [
       { label: '🤰 Maternity Basic — Rs. 6,000 (1 hr, 15 photos)', value: 'Maternity Basic - Rs. 6,000 (1 hr, 15 photos)' },
       { label: '🤰 Maternity Plus — Rs. 8,000 (1.5 hrs, 25 photos)', value: 'Maternity Plus - Rs. 8,000 (1.5 hrs, 25 photos)' },
       { label: '🤰 Maternity Premium — Rs. 10,000 (2 hrs, 35 photos)', value: 'Maternity Premium - Rs. 10,000 (2 hrs, 35 photos)' }
     ],
-    'Family & Events': [
+    Puberty: [
+      { label: '🌸 Puberty / Coming of Age — Rs. 4,500 (1 hr, 10 retouch)', value: 'Puberty / Coming of Age - Rs. 4,500 (1 hr, 10 high-end retouched)' }
+    ],
+    Family: [
       { label: '👨‍👩‍👧 Standard Family (up to 5) — Rs. 6,000 (1 hr, 25 photos)', value: 'Standard Family Portrait - Rs. 6,000 (1 hr, 25 photos, up to 5 pax)' },
-      { label: '👨‍👩‍👧‍👦 Large Family (up to 10) — Rs. 8,000 (1 hr, 25 photos)', value: 'Large Family Portrait - Rs. 8,000 (1 hr, 25 photos, up to 10 pax)' },
+      { label: '👨‍👩‍👧‍👦 Large Family (up to 10) — Rs. 8,000 (1 hr, 25 photos)', value: 'Large Family Portrait - Rs. 8,000 (1 hr, 25 photos, up to 10 pax)' }
+    ],
+    'Events & Party': [
       { label: '🥂 Anniversary Basic — Rs. 5,000 (1 hr, 15 photos)', value: 'Anniversary Basic - Rs. 5,000 (1 hr, 15 photos)' },
       { label: '🥂 Anniversary Plus — Rs. 8,000 (1.5 hrs, 25 photos)', value: 'Anniversary Plus - Rs. 8,000 (1.5 hrs, 25 photos)' },
       { label: '🥂 Anniversary Premium — Rs. 10,000 (2 hrs, 35 photos)', value: 'Anniversary Premium - Rs. 10,000 (2 hrs, 35 photos)' },
@@ -327,11 +332,13 @@ document.addEventListener('DOMContentLoaded', () => {
     chipContainer.className = 'gl-quick-replies';
 
     const categories = [
-      { label: '🎓 Graduation', key: 'Graduation' },
+{ label: '🎓 Graduation', key: 'Graduation' },
       { label: '🎂 Birthday', key: 'Birthday' },
       { label: '💍 Wedding & Pre-shoot', key: 'Wedding & Pre-shoot' },
-      { label: '🤰 Maternity & Puberty', key: 'Maternity & Puberty' },
-      { label: '👨‍👩‍👧‍👦 Family & Events', key: 'Family & Events' },
+      { label: '🤰 Maternity', key: 'Maternity' },
+      { label: '🌸 Puberty', key: 'Puberty' },
+      { label: '👨‍👩‍👧‍👦 Family', key: 'Family' },
+      { label: '🎉 Events & Party', key: 'Events & Party' },
       { label: '🖼️ Photo Frames & Prints', key: 'Photo Frames & Prints' },
       { label: '✨ Custom Shoot', key: 'Custom Shoot' }
     ];
