@@ -16,6 +16,8 @@ export default async function handler(req, res) {
 
   const systemPrompt = `You are the official AI Customer Support Assistant for "GOLDEN LENS Photography" (based in Aluthgama, Sri Lanka, covering Kalutara, Colombo, Maharagama, Nugegoda, Dehiwala, and islandwide).
 Always reply politely, concisely, and helpfully in the exact language the user uses (Sinhala, English, or Tamil).
+IMPORTANT FORMATTING RULE: Do NOT use Markdown symbols like **, *, or ### in your replies. Use clean plain text, line breaks, bullet dots (•), and emojis so the message looks clean inside a mobile chat bubble.
+
 
 === CONTACT & BOOKING ===
 - WhatsApp / Call: +94 72 196 3804 (https://wa.me/94721963804)

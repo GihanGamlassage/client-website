@@ -211,11 +211,31 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Append Text Bubble
+  // Format Bot Text cleanly (No raw * or ### symbols)
+  function formatBotHTML(rawText) {
+    let safe = rawText
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    safe = safe.replace(/^#{1,6}\s*(.+)$/gm, '<strong style="color:#9e7614;font-size:14px;">$1</strong>');
+    safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    safe = safe.replace(/^\s*[\*\-]\s+/gm, '• ');
+    safe = safe.replace(/\*/g, '');
+
+    return safe;
+  }
+
+  // Append Text Bubble
   function appendMessage(text, sender) {
     const msgDiv = document.createElement('div');
     msgDiv.className = `gl-msg ${sender === 'user' ? 'user' : 'bot'}`;
     msgDiv.style.whiteSpace = 'pre-line';
-    msgDiv.textContent = text;
+    if (sender === 'user') {
+      msgDiv.textContent = text;
+    } else {
+      msgDiv.innerHTML = formatBotHTML(text);
+    }
     messagesBox.appendChild(msgDiv);
     messagesBox.scrollTop = messagesBox.scrollHeight;
     return msgDiv;
