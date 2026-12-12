@@ -1,15 +1,15 @@
 /* website/chatbot.css - White & Gold Professional Theme */
 #gl-chat-btn {
   position: fixed;
-  bottom: 165px;
-  right: 24px;
-  width: 60px;
-  height: 60px;
+  bottom: 135px;
+  right: 18px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   background: linear-gradient(135deg, #d4af37, #b59020);
   color: #ffffff;
   border: 2px solid #ffffff;
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
   cursor: pointer;
   z-index: 9999;
   display: flex;
@@ -19,6 +19,11 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+#gl-chat-btn svg {
+  width: 38px;
+  height: 38px;
+}
+
 #gl-chat-btn:hover {
   transform: scale(1.08);
   box-shadow: 0 8px 25px rgba(212, 175, 55, 0.7);
@@ -26,12 +31,12 @@
 
 #gl-chat-window {
   position: fixed;
-  bottom: 235px;
-  right: 24px;
+  bottom: 198px;
+  right: 18px;
   width: 350px;
   max-width: calc(100vw - 32px);
-  height: 480px;
-  max-height: calc(100vh - 250px);
+  height: 460px;
+  max-height: calc(100vh - 220px);
   background: #ffffff;
   border: 1.5px solid #e6c86e;
   border-radius: 16px;
@@ -41,11 +46,6 @@
   overflow: hidden;
   z-index: 9999;
   font-family: system-ui, -apple-system, sans-serif;
-}
-
-#gl-chat-window.open {
-  display: flex;
-  animation: glSlideUp 0.25s ease;
 }
 
 @keyframes glSlideUp {
