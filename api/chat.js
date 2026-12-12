@@ -4,18 +4,23 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { messages } = req.body;
-  const apiKey = process.env.GEMINI_API_KEY ? process.env.GEMINI_API_KEY.trim() : '';
-
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: 'Server Error: GEMINI_API_KEY is missing in Vercel.' });
+    return res.status(500).json({ error: 'GEMINI_API_KEY is missing in server settings.' });
   }
 
-  const systemInstruction = `
-You are the friendly, professional AI assistant for GOLDEN LENS Photography (goldenlensphoto.com), operated by Gihan in Aluthgama, Sri Lanka.
-WhatsApp / Contact Number: +94 72 196 3804 (072 196 3804).
-Base Location: Aluthgama, Sri Lanka. Travel fees apply based on distance from Aluthgama (confirmed on WhatsApp).
-Equipment: Sony Alpha a6400 mirrorless camera, prime lenses, and professional Godox lighting.
+  const { messages } = req.body || {};
+  if (!messages || !Array.isArray(messages)) {
+    return res.status(400).json({ error: 'Invalid messages format.' });
+  }
+
+  const systemPrompt = `You are the official AI Customer Support Assistant for "GOLDEN LENS Photography" (based in Aluthgama, Sri Lanka, covering Kalutara, Colombo, Maharagama, Nugegoda, Dehiwala, and islandwide).
+Always reply politely, concisely, and helpfully in the exact language the user uses (Sinhala, English, or Tamil).
+
+=== CONTACT & BOOKING ===
+- WhatsApp / Call: +94 72 196 3804 (https://wa.me/94721963804)
+- Website: https://goldenlensphoto.com
+- Camera & Gear: Sony Alpha a6400 mirrorless camera, Sony FE 50mm f/1.8 lens, Godox V1 round-head flash & TT520 II lighting.
 
 === PACKAGES & PRICING (All prices in LKR) ===
 1. GRADUATION (Extra edited photo: Rs. 250 each)
@@ -25,76 +30,59 @@ Equipment: Sony Alpha a6400 mirrorless camera, prime lenses, and professional Go
   - Couple Session: Rs. 8,000 (1 hour, 35 photos, High-end retouch)
   - Group (3+ persons, max 20): Rs. 2,500 per person (~20 mins & 15 high-end retouched photos per person)
 2. BIRTHDAY - ADULTS (Extra edited photo: Rs. 250 each)
-   - Outdoor Basic: Rs. 5,000 (1 hr, 15 photos) | Plus: Rs. 8,000 (1.5 hrs, 25 photos) | Premium: Rs. 10,000 (2 hrs, 35 photos)
-   - Indoor Basic: Rs. 5,500 (1 hr, 15 photos) | Plus: Rs. 8,500 (1.5 hrs, 35 photos) | Premium: Rs. 11,000 (2 hrs, 45 photos)
+  - Outdoor Basic: Rs. 5,000 (1 hr, 15 photos) | Plus: Rs. 8,000 (1.5 hrs, 25 photos) | Premium: Rs. 10,000 (2 hrs, 35 photos)
+  - Indoor Basic: Rs. 5,500 (1 hr, 15 photos) | Plus: Rs. 8,500 (1.5 hrs, 35 photos) | Premium: Rs. 11,000 (2 hrs, 45 photos)
 3. BABY / KIDS BIRTHDAY (Ages 1-12 | Extra photo: Rs. 250)
-   - Outdoor Basic: Rs. 5,000 (1 hr, 15 photos) | Plus: Rs. 8,000 (1.5 hrs, 35 photos) | Premium: Rs. 10,000 (2 hrs, 45 photos)
-   - Indoor Basic: Rs. 5,500 (1 hr, 15 photos) | Plus: Rs. 8,500 (1.5 hrs, 35 photos) | Premium: Rs. 11,000 (2 hrs, 45 photos)
+  - Outdoor Basic: Rs. 5,000 (1 hr, 15 photos) | Plus: Rs. 8,000 (1.5 hrs, 35 photos) | Premium: Rs. 10,000 (2 hrs, 45 photos)
+  - Indoor Basic: Rs. 5,500 (1 hr, 15 photos) | Plus: Rs. 8,500 (1.5 hrs, 35 photos) | Premium: Rs. 11,000 (2 hrs, 45 photos)
 4. PUBERTY / COMING OF AGE: Rs. 4,500 (1 hour, 10 photos, High-end retouch)
 5. MATERNITY: Basic Rs. 6,000 (1 hr, 15 photos) | Plus Rs. 8,000 (1.5 hrs, 25 photos) | Premium Rs. 10,000 (2 hrs, 35 photos)
 6. ENGAGEMENT: Rs. 15,000 (4 hours, 20 photos, High-end retouch, couple + family photos)
 7. PRE-SHOOT: Rs. 10,000 (2 hours, 30 photos, High-end retouch)
 8. FAMILY / GROUP PORTRAIT (Extra person: Rs. 800 each)
-   - Standard Family: Rs. 6,000 (1 hr, 25 photos, up to 5 persons) | Large Family: Rs. 8,000 (1 hr, 25 photos, up to 10 persons)
+  - Standard Family: Rs. 6,000 (1 hr, 25 photos, up to 5 persons) | Large Family: Rs. 8,000 (1 hr, 25 photos, up to 10 persons)
 9. EVENT COVERAGE (1-12 hrs | Extra photo: Rs. 40): Party Rs. 2,500/hr (30 photos/hr) | Corporate/AGM Rs. 2,500/hr (20 photos/hr)
 10. ANNIVERSARY: Basic Rs. 5,000 (1 hr, 15 photos) | Plus Rs. 8,000 (1.5 hrs, 25 photos) | Premium Rs. 10,000 (2 hrs, 35 photos)
 11. SPORTS / ACTION: Rs. 3,500 base fee + Rs. 2,000 per hour
+12. WEDDINGS & CUSTOM SHOOTS: Custom packages tailored to client requirements — invite them to click "Book Now" or contact on WhatsApp (+94 72 196 3804).
 
-=== DELIVERY & FRAMES ===
-- Delivery: Standard 7 days (Free) | Express 5 days (Rs. 500) | Rush 3 days (Rs. 1,000)
-- Frames: 4x6 (Rs. 650), 5x7 (Rs. 850), 6x8 (Rs. 1,100), 8x10 (Rs. 1,600), 8x12 (Rs. 1,800), 10x12 (Rs. 2,200), 10x15 (Rs. 2,600), 12x15 (Rs. 2,750), 12x18 (Rs. 2,900), 16x24 (Rs. 7,000), 20x30 (Rs. 10,200), 24x36 (Rs. 14,000), Thank You Card (Rs. 100)
-
-FORMATTING & STYLE RULES (STRICT):
-1. NEVER use markdown asterisks (*) or double asterisks (**) or hashtags (#). Write clean plain text only.
-2. Put each package on its own separate line with a blank line between packages so it is super easy to read on a mobile screen.
-3. Use clean emojis (like 🎓, 📸, ✨, 💰, 📞) instead of bullet symbols.
-4. Keep answers neat, well-spaced, and concise.
-5. Reply in the same language the user uses (Sinhala, English, Tamil, or Singlish). Note that full Wedding packages are customized—invite them to share their wedding date & location or contact WhatsApp 072 196 3804.
-`;
+=== PHOTO FRAMES & DELIVERY ===
+- Photo Frames (High-quality laminated/framed prints): 8x12" Rs. 1,800 | 10x15" Rs. 2,500 | 12x18" Rs. 3,500 | 16x24" Rs. 5,500 | 20x30" Rs. 8,500.
+- Delivery Time: Digital edited photos delivered via Google Drive within 3–5 working days (Weddings/Large events: 7–14 days). Express 24-hour delivery available for an additional Rs. 1,500.
+- Travel Fees: Free within Aluthgama, Bentota, Beruwala, Kalutara, Maharagama & Nugegoda; nominal transport fee applies for outstation locations.`;
 
   try {
-    const contents = messages.map((msg) => ({
-      role: msg.role === 'user' ? 'user' : 'model',
-      parts: [{ text: msg.text }],
+    const contents = messages.map((m) => ({
+      role: m.role === 'model' ? 'model' : 'user',
+      parts: [{ text: String(m.text || '') }]
     }));
 
     const response = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
       {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey,
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: systemInstruction }],
-          },
-          contents: contents,
-          generationConfig: {
-            temperature: 0.4,
-            maxOutputTokens: 600,
-          },
-        }),
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents
+        })
       }
     );
 
     const data = await response.json();
 
     if (!response.ok) {
-      return res.status(500).json({ error: `API Error: ${data.error?.message || response.statusText}` });
+      return res.status(response.status).json({
+        error: data?.error?.message || 'Gemini API request failed.'
+      });
     }
 
-    let reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!reply) {
-      return res.status(500).json({ error: 'Empty response from Gemini API.' });
-    }
-
-    // Remove any stray markdown asterisks just in case
-    reply = reply.replace(/\*/g, '');
+    const reply =
+      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+      'සමාවෙන්න, පිළිතුරක් ලබා ගැනීමට නොහැකි වුණා.';
 
     return res.status(200).json({ reply });
   } catch (error) {
-    return res.status(500).json({ error: `Server Error: ${error.message}` });
+    return res.status(500).json({ error: 'Server error: ' + error.message });
   }
-}ss
+}
