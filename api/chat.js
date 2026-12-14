@@ -4,14 +4,35 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  // Security Check 1: Allow requests only from goldenlensphoto.com & Vercel preview URLs
+  const origin = req.headers.origin || req.headers.referer || '';
+  const isAllowedOrigin =
+    origin.includes('goldenlensphoto.com') ||
+    origin.includes('vercel.app') ||
+    origin.includes('localhost') ||
+    origin.includes('127.0.0.1');
+
+  if (!isAllowedOrigin) {
+    return res.status(403).json({ error: 'Unauthorized origin.' });
+  }
+
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return res.status(500).json({ error: 'GEMINI_API_KEY is missing in server settings.' });
   }
 
   const { messages } = req.body || {};
-  if (!messages || !Array.isArray(messages)) {
+  if (!messages || !Array.isArray(messages) || messages.length === 0) {
     return res.status(400).json({ error: 'Invalid messages format.' });
+  }
+
+  // Security Check 2: Prevent spam / oversized payloads
+  if (messages.length > 20) {
+    return res.status(400).json({ error: 'Conversation limit reached. Please refresh to start a new chat.' });
+  }
+  const lastMsg = String(messages[messages.length - 1]?.text || '');
+  if (lastMsg.length > 500) {
+    return res.status(400).json({ error: 'Message too long. Please keep it under 500 characters.' });
   }
 
   const systemPrompt = `You are the official AI Customer Support Assistant for "GOLDEN LENS Photography" (based in Aluthgama, Sri Lanka, covering Kalutara, Colombo, Maharagama, Nugegoda, Dehiwala, and islandwide).
