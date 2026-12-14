@@ -515,11 +515,27 @@ function showBookingPackages(categoryKey, customList = null) {
       btn.type = 'button';
       btn.className = 'gl-chip gl-lang-chip';
       btn.textContent = l.label;
-      btn.addEventListener('click', () => {
-        selectedLang = l.code;
-        chatInput.placeholder = menus[selectedLang].placeholder;
-        appendMessage(l.label, 'user');
-        showMainMenu();
+      btn.addEventListener('click', () => {const lbl = item.label.toLowerCase();
+        const langReplies = instantReplies[selectedLang] || instantReplies.en;
+        let instantText = null;
+
+        if (lbl.includes('graduation')) instantText = langReplies.graduation;
+        else if (lbl.includes('birthday')) instantText = langReplies.birthday;
+        else if (lbl.includes('wedding')) instantText = langReplies.wedding;
+        else if (lbl.includes('maternity')) instantText = langReplies.maternity;
+        else if (lbl.includes('puberty')) instantText = langReplies.puberty;
+        else if (lbl.includes('family')) instantText = langReplies.family;
+        else if (lbl.includes('events')) instantText = langReplies.events;
+        else if (lbl.includes('frame')) instantText = langReplies.frames;
+
+        if (instantText) {
+          appendMessage(item.label, 'user');
+          appendMessage(instantText, 'bot');
+          chatHistory.push({ role: 'user', text: item.label });
+          chatHistory.push({ role: 'model', text: instantText });
+          showFollowUpActions();
+        } else {
+          sendQuestion(item.q, item.label);
       });
       chipContainer.appendChild(btn);
     });
@@ -527,6 +543,126 @@ function showBookingPackages(categoryKey, customList = null) {
     messagesBox.appendChild(chipContainer);
     messagesBox.scrollTop = messagesBox.scrollHeight;
   }
+
+// Instant Pre-loaded Answers for Main Menu Buttons (Zero Delay!)
+  const instantReplies = {
+    si: {
+      graduation: `🎓 GOLDEN LENS — Graduation Packages
+
+• Single Basic: Rs. 3,000 (30 min session, 20 edited photos)
+• Single Standard: Rs. 5,000 (1 hour, 20 high-end retouched photos)
+• Single Premium: Rs. 7,000 (1 hour, 30 high-end retouched photos + 1 min cinematic video)
+• Couple Session: Rs. 8,000 (1 hour, 35 high-end retouched photos)
+• Group (3–20 pax): Rs. 2,500 per person (~20 mins & 15 high-end retouched photos each)
+• Extra edited photo: Rs. 250 each`,
+
+      birthday: `🎂 GOLDEN LENS — Birthday Packages
+
+👩👨 Adults Birthday:
+• Outdoor: Basic Rs. 5,000 (15 photos) | Plus Rs. 8,000 (25 photos) | Premium Rs. 10,000 (35 photos)
+• Indoor: Basic Rs. 5,500 (15 photos) | Plus Rs. 8,500 (35 photos) | Premium Rs. 11,000 (45 photos)
+
+🧸 Kids Birthday (Ages 1–12):
+• Outdoor: Basic Rs. 5,000 (15 photos) | Plus Rs. 8,000 (25 photos) | Premium Rs. 10,000 (45 photos)
+• Indoor: Basic Rs. 5,500 (15 photos) | Plus Rs. 8,500 (35 photos) | Premium Rs. 11,000 (45 photos)
+• Extra edited photo: Rs. 250 each`,
+
+      wedding: `💍 GOLDEN LENS — Wedding, Engagement & Pre-Shoot
+
+• Pre-Shoot: Rs. 10,000 (2 hours, 30 high-end retouched photos)
+• Engagement: Rs. 15,000 (4 hours, 20 high-end retouched photos — couple + family)
+• Full Wedding Coverage: ඔබේ අවශ්‍යතාවය අනුව Custom packages ලබා ගත හැක. වැඩි විස්තර සඳහා Book Now ඔබන්න හෝ WhatsApp (+94 72 196 3804) හරහා සම්බන්ධ වන්න.`,
+
+      maternity: `🤰 GOLDEN LENS — Maternity Shoot Packages
+
+• Basic: Rs. 6,000 (1 hour, 15 edited photos)
+• Plus: Rs. 8,000 (1.5 hours, 25 edited photos)
+• Premium: Rs. 10,000 (2 hours, 35 edited photos)`,
+
+      puberty: `🌸 GOLDEN LENS — Puberty / Coming of Age Package
+
+• Standard Package: Rs. 4,500 (1 hour session, 10 high-end retouched photos)`,
+
+      family: `👨‍👩‍👧‍👦 GOLDEN LENS — Family Portrait Packages
+
+• Standard Family (up to 5 persons): Rs. 6,000 (1 hour, 25 edited photos)
+• Large Family (up to 10 persons): Rs. 8,000 (1 hour, 25 edited photos)
+• Extra person: Rs. 800 each`,
+
+      events: `🎉 GOLDEN LENS — Events, Party & Sports Coverage
+
+• Anniversary: Basic Rs. 5,000 (15 photos) | Plus Rs. 8,000 (25 photos) | Premium Rs. 10,000 (35 photos)
+• Event / Party Coverage: Rs. 2,500 / hour (30 photos/hr)
+• Corporate / AGM: Rs. 2,500 / hour (20 photos/hr)
+• Sports / Action: Rs. 3,500 base fee + Rs. 2,000 / hour`,
+
+      frames: `🖼️ GOLDEN LENS — Photo Frame & Print Prices
+
+• 4x6": Rs. 650   |   5x7": Rs. 850   |   6x8": Rs. 1,100
+• 8x10": Rs. 1,600   |   8x12": Rs. 1,800   |   10x12": Rs. 2,200
+• 10x15": Rs. 2,600   |   12x15": Rs. 2,750   |   12x18": Rs. 2,900
+• 16x24": Rs. 7,000   |   20x30": Rs. 10,200   |   24x36": Rs. 14,000
+• Thank You Card: Rs. 100`
+    },
+    en: {
+      graduation: `🎓 GOLDEN LENS — Graduation Packages
+
+• Single Basic: Rs. 3,000 (30 min session, 20 edited photos)
+• Single Standard: Rs. 5,000 (1 hour, 20 high-end retouched photos)
+• Single Premium: Rs. 7,000 (1 hour, 30 high-end retouched photos + 1 min cinematic video)
+• Couple Session: Rs. 8,000 (1 hour, 35 high-end retouched photos)
+• Group (3–20 pax): Rs. 2,500 per person (~20 mins & 15 high-end retouched photos each)
+• Extra edited photo: Rs. 250 each`,
+
+      birthday: `🎂 GOLDEN LENS — Birthday Packages
+
+👩👨 Adults Birthday:
+• Outdoor: Basic Rs. 5,000 (15 photos) | Plus Rs. 8,000 (25 photos) | Premium Rs. 10,000 (35 photos)
+• Indoor: Basic Rs. 5,500 (15 photos) | Plus Rs. 8,500 (35 photos) | Premium Rs. 11,000 (45 photos)
+
+🧸 Kids Birthday (Ages 1–12):
+• Outdoor: Basic Rs. 5,000 (15 photos) | Plus Rs. 8,000 (25 photos) | Premium Rs. 10,000 (45 photos)
+• Indoor: Basic Rs. 5,500 (15 photos) | Plus Rs. 8,500 (35 photos) | Premium Rs. 11,000 (45 photos)
+• Extra edited photo: Rs. 250 each`,
+
+      wedding: `💍 GOLDEN LENS — Wedding, Engagement & Pre-Shoot
+
+• Pre-Shoot: Rs. 10,000 (2 hours, 30 high-end retouched photos)
+• Engagement: Rs. 15,000 (4 hours, 20 high-end retouched photos — couple + family)
+• Full Wedding Coverage: Custom packages tailored to your requirements. Click Book Now or WhatsApp us at +94 72 196 3804.`,
+
+      maternity: `🤰 GOLDEN LENS — Maternity Shoot Packages
+
+• Basic: Rs. 6,000 (1 hour, 15 edited photos)
+• Plus: Rs. 8,000 (1.5 hours, 25 edited photos)
+• Premium: Rs. 10,000 (2 hours, 35 edited photos)`,
+
+      puberty: `🌸 GOLDEN LENS — Puberty / Coming of Age Package
+
+• Standard Package: Rs. 4,500 (1 hour session, 10 high-end retouched photos)`,
+
+      family: `👨‍👩‍👧‍👦 GOLDEN LENS — Family Portrait Packages
+
+• Standard Family (up to 5 persons): Rs. 6,000 (1 hour, 25 edited photos)
+• Large Family (up to 10 persons): Rs. 8,000 (1 hour, 25 edited photos)
+• Extra person: Rs. 800 each`,
+
+      events: `🎉 GOLDEN LENS — Events, Party & Sports Coverage
+
+• Anniversary: Basic Rs. 5,000 (15 photos) | Plus Rs. 8,000 (25 photos) | Premium Rs. 10,000 (35 photos)
+• Event / Party Coverage: Rs. 2,500 / hour (30 photos/hr)
+• Corporate / AGM: Rs. 2,500 / hour (20 photos/hr)
+• Sports / Action: Rs. 3,500 base fee + Rs. 2,000 / hour`,
+
+      frames: `🖼️ GOLDEN LENS — Photo Frame & Print Prices
+
+• 4x6": Rs. 650   |   5x7": Rs. 850   |   6x8": Rs. 1,100
+• 8x10": Rs. 1,600   |   8x12": Rs. 1,800   |   10x12": Rs. 2,200
+• 10x15": Rs. 2,600   |   12x15": Rs. 2,750   |   12x18": Rs. 2,900
+• 16x24": Rs. 7,000   |   20x30": Rs. 10,200   |   24x36": Rs. 14,000
+• Thank You Card: Rs. 100`
+    }
+  };
 
   function showMainMenu() {
     resetBooking();
