@@ -171,7 +171,6 @@ window.PORTFOLIO_ITEMS = [
   { title: "Modern Classic", subtitle: "Custom Concept Shoot", category: "custom", image: "photos/custom/cus10.webp", description: "Balanced framing that feels both fresh today and classic tomorrow." },
   { title: "Quiet Poise", subtitle: "Custom Concept Shoot", category: "custom", image: "photos/custom/cus11.webp", description: "Minimalist visual storytelling focused on expression and detail." },
   { title: "Bespoke Concept", subtitle: "Custom Concept Shoot", category: "custom", image: "photos/custom/cus12.webp", description: "Custom creative direction brought to life frame by frame." },
-  { title: "Studio Signature", subtitle: "Custom Concept Shoot", category: "custom", image: "photos/custom/cus13.webp", description: "Tailored creative portrait made to match your exact idea." },
   { title: "Keynote Insights", subtitle: "Corporate Workshop", category: "custom", image: "photos/custom/cus14.webp", description: "Eng. Damitha Lakmal sharing industry wisdom on sustainability and corporate practices." },
   { title: "Curious Minds", subtitle: "Corporate Workshop", category: "custom", image: "photos/custom/cus15.webp", description: "Candid frames of students deeply absorbed in discussion and note-taking.",featured: true },
   { title: "Shared Perspectives", subtitle: "Corporate Workshop", category: "custom", image: "photos/custom/cus16.webp", description: "Warm smiles and genuine connections during the lecture session.",featured: true },
