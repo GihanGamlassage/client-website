@@ -172,6 +172,13 @@ window.PORTFOLIO_ITEMS = [
   { title: "Quiet Poise", subtitle: "Custom Concept Shoot", category: "custom", image: "photos/custom/cus11.webp", description: "Minimalist visual storytelling focused on expression and detail." },
   { title: "Bespoke Concept", subtitle: "Custom Concept Shoot", category: "custom", image: "photos/custom/cus12.webp", description: "Custom creative direction brought to life frame by frame." },
   { title: "Studio Signature", subtitle: "Custom Concept Shoot", category: "custom", image: "photos/custom/cus13.webp", description: "Tailored creative portrait made to match your exact idea." },
+  { title: "Keynote Insights", subtitle: "Corporate Workshop", category: "custom", image: "photos/custom/cus14.webp", description: "Eng. Damitha Lakmal sharing industry wisdom on sustainability and corporate practices." },
+  { title: "Curious Minds", subtitle: "Corporate Workshop", category: "custom", image: "photos/custom/cus15.webp", description: "Candid frames of students deeply absorbed in discussion and note-taking." },
+  { title: "Shared Perspectives", subtitle: "Corporate Workshop", category: "custom", image: "photos/custom/cus16.webp", description: "Warm smiles and genuine connections during the lecture session." },
+  { title: "Voices in Monochrome", subtitle: "Corporate Workshop", category: "custom", image: "photos/custom/cus17.webp", description: "Expressive black-and-white portrait capturing interactive audience participation." },
+  { title: "Focused Engagement", subtitle: "Corporate Workshop", category: "custom", image: "photos/custom/cus18.webp", description: "Attentive moments from the Sustainability Issues & Corporate Practices lecture at USJ." },
+
+
 ];
 
 /**
